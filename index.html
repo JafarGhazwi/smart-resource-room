@@ -1,2328 +1,509 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مركز مصادر التعلم | مدرسة ابن خلدون الابتدائية - أ. جعفر غزوي</title>
-
-    <!-- خط Cairo العصري للغة العربية -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-    <!-- أيقونات Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <!-- مكتبة الرسوم البيانية Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-
-    <!-- مكتبة توليد رمز الاستجابة السريعة QR Code -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Cairo', 'sans-serif'],
-                    },
-                    colors: {
-                        moe: {
-                            50: '#f0fdf9',
-                            100: '#ccfbf1',
-                            200: '#99f6e4',
-                            500: '#14b8a6',
-                            600: '#0d9488',
-                            700: '#0f766e',
-                            800: '#115e59',
-                            900: '#042f2e',
-                        },
-                        gold: {
-                            400: '#fbbf24',
-                            500: '#f59e0b',
-                            600: '#d97706',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        body {
-            font-family: 'Cairo', sans-serif;
-            background-color: #f8fafc;
-            color: #0f172a;
-        }
-
-        /* شريط تمرير أنيق */
-        ::-webkit-scrollbar {
-            width: 7px;
-            height: 7px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f1f5f9;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
-        }
-
-        .slot-card {
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .slot-card:hover {
-            transform: translateY(-2px);
-        }
-
-        @keyframes fadeInScale {
-            from { opacity: 0; transform: scale(0.97) translateY(6px); }
-            to { opacity: 1; transform: scale(1) translateY(0); }
-        }
-        .animate-fade-in {
-            animation: fadeInScale 0.28s ease-out forwards;
-        }
-
-        /* تنسيقات الطباعة الرسمية لتقرير المشرف */
-        @media print {
-            body {
-                background: #ffffff !important;
-                color: #000000 !important;
-            }
-            .no-print {
-                display: none !important;
-            }
-            .print-only {
-                display: block !important;
-            }
-            .print-card {
-                box-shadow: none !important;
-                border: 1px solid #cbd5e1 !important;
-                break-inside: avoid;
-            }
-            table {
-                width: 100% !important;
-                border-collapse: collapse !important;
-            }
-            th, td {
-                border: 1px solid #94a3b8 !important;
-                padding: 6px 8px !important;
-                font-size: 11px !important;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مركز مصادر التعلم | مدرسة ابن خلدون الابتدائية</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: #f3f6f4;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      body { background-color: #ffffff !important; font-size: 12pt; }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { border: 1px solid #333 !important; padding: 6px !important; text-align: center; }
+    }
+    .print-only { display: none; }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-moe-600 selection:text-white">
+<body class="text-slate-800 min-h-screen flex flex-col">
 
-    <!-- ===================================================================== -->
-    <!-- الترويسة الرسمية لمدرسة ابن خلدون الابتدائية (هوية التعليم السعودي) -->
-    <!-- ===================================================================== -->
-    <header class="bg-gradient-to-l from-moe-900 via-moe-800 to-teal-900 text-white shadow-xl border-b-4 border-gold-500 no-print">
-        <!-- الشريط العلوي: التاريخ الهجري والميلادي + حالة المزامنة + أزرار المشاركة السريعة -->
-        <div class="bg-black/25 border-b border-white/10">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-                <!-- تاريخ اليوم الفعلي بالهجري (أم القرى) والميلادي -->
-                <div class="flex flex-wrap items-center gap-3 text-teal-100 font-semibold">
-                    <span class="inline-flex items-center gap-1.5 bg-white/10 px-3 py-1 rounded-full">
-                        <i class="fa-regular fa-calendar-check text-gold-400"></i>
-                        <span id="live-day-name">اليوم</span>
-                    </span>
-                    <span class="inline-flex items-center gap-1.5">
-                        <i class="fa-solid fa-moon text-gold-400"></i>
-                        <span id="live-hijri-date">جاري تحميل التاريخ الهجري...</span>
-                    </span>
-                    <span class="text-white/40">|</span>
-                    <span class="inline-flex items-center gap-1.5">
-                        <i class="fa-regular fa-calendar text-teal-300"></i>
-                        <span id="live-gregorian-date">جاري تحميل التاريخ الميلادي...</span>
-                    </span>
-                </div>
+  <!-- ترويسة الطباعة الرسمية -->
+  <div class="print-only text-center border-b-2 border-emerald-800 pb-4 mb-6">
+    <p class="text-sm font-bold">المملكة العربية السعودية - وزارة التعليم</p>
+    <h1 class="text-xl font-extrabold text-emerald-900 mt-1">مدرسة ابن خلدون الابتدائية</h1>
+    <h2 class="text-lg font-bold mt-1">سجل حجوزات مركز مصادر التعلم</h2>
+    <p id="printDateInfo" class="text-sm mt-1 text-slate-700"></p>
+    <p class="text-xs font-bold mt-2 text-emerald-800">اعداد وتنفيذ الاستاذ جعفر غزوي</p>
+  </div>
 
-                <!-- حالة المزامنة + أزرار الروابط المباشرة وباركود QR -->
-                <div class="flex flex-wrap items-center gap-2">
-                    <span id="sync-status-badge" class="inline-flex items-center gap-1.5 bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 px-2.5 py-1 rounded-full font-bold">
-                        <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                        <span id="sync-status-text">جاهز للحجز الفوري</span>
-                    </span>
-
-                    <button onclick="openQrModal()" class="bg-gold-500 hover:bg-gold-600 text-slate-950 px-3 py-1 rounded-lg font-extrabold transition flex items-center gap-1.5 cursor-pointer shadow-xs" title="عرض باركود QR لرابط المعلمين">
-                        <i class="fa-solid fa-qrcode"></i>
-                        <span>باركود المعلمين</span>
-                    </button>
-
-                    <button onclick="copyRoleLink('teacher')" class="bg-emerald-600/90 hover:bg-emerald-600 text-white px-2.5 py-1 rounded-lg font-bold transition flex items-center gap-1.5 cursor-pointer" title="نسخ رابط حجز المعلمين المباشر">
-                        <i class="fa-solid fa-link text-gold-400"></i>
-                        <span>رابط المعلمين</span>
-                    </button>
-
-                    <button onclick="copyRoleLink('admin')" class="bg-white/10 hover:bg-white/20 text-white px-2.5 py-1 rounded-lg font-bold transition flex items-center gap-1.5 cursor-pointer" title="نسخ رابط بوابة المشرف المباشر">
-                        <i class="fa-solid fa-user-shield text-gold-400"></i>
-                        <span>رابط المشرف</span>
-                    </button>
-                </div>
-            </div>
+  <!-- الشريط العلوي -->
+  <header class="bg-gradient-to-l from-emerald-900 via-emerald-800 to-teal-800 text-white shadow-lg no-print">
+    <div class="max-w-7xl mx-auto px-4 py-5 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="text-center md:text-right">
+        <div class="flex items-center justify-center md:justify-start gap-2 mb-1">
+          <span class="bg-emerald-700/80 border border-emerald-500/40 text-xs px-2.5 py-0.5 rounded-full">وزارة التعليم</span>
+          <span id="cloudStatus" class="bg-amber-500/20 border border-amber-300/40 text-amber-100 text-xs px-2.5 py-0.5 rounded-full flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            جاري الاتصال بالسحابة...
+          </span>
         </div>
+        <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight">مركز مصادر التعلم</h1>
+        <p class="text-emerald-100 text-sm md:text-base font-medium mt-0.5">مدرسة ابن خلدون الابتدائية &bull; اعداد وتنفيذ الاستاذ جعفر غزوي</p>
+      </div>
 
-        <!-- الترويسة الرئيسية -->
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
-            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-                <!-- الشعار ومعلومات المدرسة والأستاذ المنفذ -->
-                <div class="flex items-center gap-3.5 sm:gap-4">
-                    <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center shrink-0 shadow-inner">
-                        <svg class="w-9 h-9 sm:w-10 sm:h-10 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
-                        </svg>
-                    </div>
-                    <div>
-                        <div class="flex flex-wrap items-center gap-2 mb-1">
-                            <span class="bg-gold-500/20 text-gold-400 border border-gold-400/30 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
-                                وزارة التعليم • مدرسة ابن خلدون الابتدائية
-                            </span>
-                            <span class="bg-white/10 text-teal-100 text-[11px] font-semibold px-2.5 py-0.5 rounded-full">
-                                15 فصلاً (رابع • خامس • سادس)
-                            </span>
-                        </div>
-                        <h1 class="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight text-white">
-                            منصة تنظيم وحجز مركز مصادر التعلم
-                        </h1>
-                        <p class="text-xs sm:text-sm text-teal-100 mt-1 flex items-center gap-1.5">
-                            <i class="fa-solid fa-chalkboard-user text-gold-400"></i>
-                            <span>إعداد وتنفيذ :</span>
-                            <strong class="text-white font-extrabold underline decoration-gold-400 decoration-2 underline-offset-4">الأستاذ جعفر غزوي</strong>
-                        </p>
-                    </div>
-                </div>
-
-                <!-- مبدّل الواجهات المنفصلة تماماً (بوابة المعلمين / بوابة المشرف) -->
-                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 bg-black/25 p-1.5 rounded-2xl border border-white/15 self-start lg:self-center">
-                    <button id="portal-btn-teacher" onclick="switchPortal('teacher')"
-                        class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 cursor-pointer bg-white text-moe-900 shadow-md">
-                        <i class="fa-solid fa-calendar-plus text-emerald-600"></i>
-                        <span>صفحة حجز المعلمين</span>
-                    </button>
-
-                    <button id="portal-btn-admin" onclick="switchPortal('admin')"
-                        class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 cursor-pointer text-white hover:bg-white/10">
-                        <i class="fa-solid fa-user-shield text-gold-400"></i>
-                        <span>بوابة المشرف والتقارير</span>
-                        <span id="header-pending-badge" class="hidden bg-amber-500 text-slate-950 text-[11px] font-black px-2 py-0.5 rounded-full animate-pulse">0</span>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <!-- ===================================================================== -->
-    <!-- شريط التنقل بين الأسابيع الدراسية (مشترك ويعرض تواريخ الأسبوع الفعلية) -->
-    <!-- ===================================================================== -->
-    <div class="bg-white border-b border-slate-200 shadow-2xs no-print">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
-            <div class="flex items-center gap-2">
-                <button onclick="changeWeek(-1)" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition flex items-center gap-1.5 cursor-pointer">
-                    <i class="fa-solid fa-chevron-right"></i>
-                    <span>الأسبوع السابق</span>
-                </button>
-
-                <button onclick="resetToCurrentWeek()" class="px-3 py-2 rounded-xl bg-moe-50 hover:bg-moe-100 text-moe-800 border border-moe-200 font-extrabold text-xs sm:text-sm transition flex items-center gap-1.5 cursor-pointer">
-                    <i class="fa-solid fa-calendar-day text-moe-600"></i>
-                    <span>الأسبوع الحالي</span>
-                </button>
-
-                <button onclick="changeWeek(1)" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition flex items-center gap-1.5 cursor-pointer">
-                    <span>الأسبوع القادم</span>
-                    <i class="fa-solid fa-chevron-left"></i>
-                </button>
-            </div>
-
-            <div class="flex items-center gap-2 text-xs sm:text-sm font-extrabold text-slate-800 bg-slate-50 px-4 py-2 rounded-xl border border-slate-200">
-                <i class="fa-solid fa-calendar-week text-moe-600"></i>
-                <span id="week-range-label">نطاق الأسبوع الدراسي...</span>
-            </div>
-        </div>
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <button id="adminToggleBtn" onclick="openAdminModal()" class="bg-white/15 hover:bg-white/25 border border-white/30 text-white px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2">
+          <span>🔒</span>
+          <span id="adminBtnText">لوحة المشرف</span>
+        </button>
+        <button onclick="window.print()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-xl text-sm font-bold shadow transition flex items-center gap-2">
+          <span>🖨️</span>
+          <span>طباعة الجدول</span>
+        </button>
+      </div>
     </div>
+  </header>
 
-    <!-- ===================================================================== -->
-    <!-- الواجهة الأولى: صفحة حجز المعلمين العامة (بدون تسجيل دخول) -->
-    <!-- ===================================================================== -->
-    <main id="teacher-portal-view" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 animate-fade-in">
+  <!-- المحتوى الرئيسي -->
+  <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-1">
 
-        <!-- بطاقة الترحيب ودليل الألوان + زر الحجز السريع -->
-        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                <div>
-                    <h2 class="text-lg sm:text-xl font-black text-slate-900 flex items-center gap-2">
-                        <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
-                        بوابة حجز مركز مصادر التعلم للمعلمين
-                    </h2>
-                    <p class="text-xs sm:text-sm text-slate-600 mt-1">
-                        اختر أي خانة <strong class="text-emerald-700">خضراء (متاح)</strong> في الجدول أدناه أو اضغط على زر الحجز الجديد. يمنع النظام تعارض الحجوزات تلقائياً.
-                    </p>
-                </div>
-
-                <!-- دليل الحالات بالألوان الثلاثة -->
-                <div class="flex flex-wrap items-center gap-2 sm:gap-3 bg-slate-50 px-3.5 py-2.5 rounded-xl border border-slate-200">
-                    <div class="flex items-center gap-2">
-                        <span class="w-4 h-4 rounded-md bg-emerald-500 shadow-xs inline-block"></span>
-                        <span class="text-xs font-extrabold text-slate-700">متاح للحجز</span>
-                    </div>
-                    <span class="text-slate-300">|</span>
-                    <div class="flex items-center gap-2">
-                        <span class="w-4 h-4 rounded-md bg-amber-500 shadow-xs inline-block"></span>
-                        <span class="text-xs font-extrabold text-slate-700">بانتظار الاعتماد</span>
-                    </div>
-                    <span class="text-slate-300">|</span>
-                    <div class="flex items-center gap-2">
-                        <span class="w-4 h-4 rounded-md bg-rose-600 shadow-xs inline-block"></span>
-                        <span class="text-xs font-extrabold text-slate-700">محجوز ومعتمد</span>
-                    </div>
-                </div>
-
-                <!-- أدوات العرض والتصفية وزر الحجز -->
-                <div class="flex flex-wrap items-center gap-2.5">
-                    <button onclick="openBookingModal()"
-                        class="bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-extrabold px-4 py-2.5 rounded-xl shadow-md shadow-emerald-600/20 transition flex items-center justify-center gap-2 text-xs sm:text-sm cursor-pointer">
-                        <i class="fa-solid fa-plus-circle text-base"></i>
-                        <span>حجز موعد جديد</span>
-                    </button>
-
-                    <!-- تبديل العرض الأسبوعي / مصفوفة الفصول الـ 15 -->
-                    <div class="bg-slate-100 p-1 rounded-xl flex items-center border border-slate-200">
-                        <button id="t-view-weekly-btn" onclick="switchTeacherSubView('weekly')" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-extrabold transition bg-white text-moe-800 shadow-xs flex items-center justify-center gap-1.5 cursor-pointer">
-                            <i class="fa-solid fa-table-cells"></i>
-                            <span>الجدول الأسبوعي</span>
-                        </button>
-                        <button id="t-view-matrix-btn" onclick="switchTeacherSubView('matrix')" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 cursor-pointer">
-                            <i class="fa-solid fa-layer-group"></i>
-                            <span>مصفوفة الفصول (15)</span>
-                        </button>
-                    </div>
-
-                    <!-- تصفية حسب الفصل (رابع، خامس، سادس: أ - هـ) -->
-                    <select id="teacher-class-filter" onchange="renderAll()" class="bg-slate-50 border border-slate-300 text-slate-800 text-xs sm:text-sm font-bold rounded-xl px-3.5 py-2.5 focus:ring-2 focus:ring-moe-500 outline-none cursor-pointer">
-                        <option value="ALL">جميع الفصول (15 فصلاً)</option>
-                    </select>
-                </div>
-            </div>
-        </section>
-
-        <!-- 1. الجدول الأسبوعي العام (5 أيام × 7 حصص) -->
-        <section id="teacher-weekly-section" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-            <div class="p-4 sm:p-5 border-b border-slate-200 bg-slate-50/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div>
-                    <h3 class="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
-                        <i class="fa-solid fa-calendar-days text-moe-700"></i>
-                        جدول الإتاحة الأسبوعي لمركز مصادر التعلم (الحصص السبع)
-                    </h3>
-                    <p class="text-xs text-slate-500 mt-0.5">انقر على أي حصة متاحة باللون الأخضر لإدخال بيانات الحجز مباشرة.</p>
-                </div>
-                <span id="teacher-week-summary-pill" class="text-xs font-extrabold text-moe-800 bg-moe-50 border border-moe-200 px-3 py-1.5 rounded-xl self-start sm:self-center">
-                    جاري الحساب...
-                </span>
-            </div>
-
-            <div class="overflow-x-auto">
-                <table class="w-full text-right border-collapse min-w-[880px]">
-                    <thead>
-                        <tr id="teacher-weekly-thead" class="bg-slate-100/90 text-slate-800 text-xs sm:text-sm border-b border-slate-200">
-                            <!-- يُبنى ديناميكياً بالتواريخ الفعلية -->
-                        </tr>
-                    </thead>
-                    <tbody id="teacher-weekly-tbody" class="divide-y divide-slate-200 text-xs sm:text-sm">
-                        <!-- يُبنى ديناميكياً -->
-                    </tbody>
-                </table>
-            </div>
-        </section>
-
-        <!-- 2. مصفوفة الفصول الـ 15 × الحصص السبع (رابع، خامس، سادس: أ - هـ) -->
-        <section id="teacher-matrix-section" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden animate-fade-in">
-            <div class="p-4 sm:p-5 border-b border-slate-200 bg-slate-50/80 flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div>
-                    <h3 class="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
-                        <i class="fa-solid fa-users-rectangle text-moe-700"></i>
-                        مصفوفة الفصول الـ 15 × الحصص السبع (رابع، خامس، سادس: أ - هـ)
-                    </h3>
-                    <p class="text-xs text-slate-500 mt-0.5">اختر اليوم لاستعراض إتاحة كل فصل من الفصول الـ 15 وحجز الحصة مباشرة دون تعارض.</p>
-                </div>
-
-                <!-- أزرار اختيار اليوم للمصفوفة -->
-                <div id="matrix-days-bar" class="flex items-center gap-1.5 bg-slate-200/80 p-1 rounded-xl overflow-x-auto">
-                    <!-- يتم توليدها بالتواريخ الفعلية -->
-                </div>
-            </div>
-
-            <div class="overflow-x-auto">
-                <table class="w-full text-right border-collapse min-w-[940px]">
-                    <thead>
-                        <tr class="bg-slate-100 text-slate-800 text-xs sm:text-sm border-b border-slate-200">
-                            <th class="p-3.5 font-extrabold w-48 border-l border-slate-200 sticky right-0 bg-slate-100 z-10">الصف والفصل (15)</th>
-                            <th class="p-3 font-extrabold text-center border-l border-slate-200">الحصة 1</th>
-                            <th class="p-3 font-extrabold text-center border-l border-slate-200">الحصة 2</th>
-                            <th class="p-3 font-extrabold text-center border-l border-slate-200">الحصة 3</th>
-                            <th class="p-3 font-extrabold text-center border-l border-slate-200">الحصة 4</th>
-                            <th class="p-3 font-extrabold text-center border-l border-slate-200">الحصة 5</th>
-                            <th class="p-3 font-extrabold text-center border-l border-slate-200">الحصة 6</th>
-                            <th class="p-3 font-extrabold text-center">الحصة 7</th>
-                        </tr>
-                    </thead>
-                    <tbody id="teacher-matrix-tbody" class="divide-y divide-slate-200 text-xs sm:text-sm">
-                        <!-- يُبنى ديناميكياً -->
-                    </tbody>
-                </table>
-            </div>
-        </section>
-    </main>
-
-    <!-- ===================================================================== -->
-    <!-- الواجهة الثانية: بوابة المشرف المستقلة (الأستاذ جعفر غزوي) -->
-    <!-- ===================================================================== -->
-    <main id="admin-portal-view" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6 animate-fade-in">
-
-        <!-- شاشة قفل بوابة المشرف (قبل إدخال الرمز) -->
-        <section id="admin-lock-screen" class="max-w-md mx-auto my-8 bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
-            <div class="bg-gradient-to-l from-moe-900 to-teal-800 p-6 text-white text-center border-b-4 border-gold-500">
-                <div class="w-16 h-16 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center mx-auto mb-3">
-                    <i class="fa-solid fa-user-shield text-3xl text-gold-400"></i>
-                </div>
-                <h2 class="text-xl font-black">بوابة مشرف مصادر التعلم</h2>
-                <p class="text-xs text-teal-100 mt-1">خاصة ب: الأستاذ جعفر غزوي</p>
-            </div>
-
-            <form onsubmit="verifyAdminLogin(event)" class="p-6 space-y-4">
-                <div>
-                    <label for="admin-pin-input" class="block text-sm font-bold text-slate-700 mb-1.5">
-                        أدخل رمز الدخول الخاص بالمشرف
-                    </label>
-                    <input type="password" id="admin-pin-input" required placeholder="••••" autocomplete="off"
-                        class="w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-center text-xl tracking-[0.4em] font-black focus:bg-white focus:ring-2 focus:ring-moe-600 outline-none">
-                    <p id="admin-login-error" class="hidden text-xs text-rose-600 font-bold mt-2 text-center">
-                        <i class="fa-solid fa-circle-exclamation ml-1"></i>
-                        رمز الدخول غير صحيح، يرجى المحاولة مرة أخرى.
-                    </p>
-                </div>
-
-                <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900 flex items-center justify-between">
-                    <span>الرمز الافتراضي للمشرف:</span>
-                    <span class="font-black bg-white px-2.5 py-0.5 rounded-lg border border-amber-300">1234</span>
-                </div>
-
-                <button type="submit"
-                    class="w-full py-3 rounded-xl bg-moe-700 hover:bg-moe-800 text-white font-extrabold text-sm shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
-                    <i class="fa-solid fa-unlock-keyhole"></i>
-                    <span>دخول لوحة الاعتماد والتقارير</span>
-                </button>
-
-                <button type="button" onclick="switchPortal('teacher')"
-                    class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition cursor-pointer">
-                    العودة إلى صفحة حجز المعلمين
-                </button>
-            </form>
-        </section>
-
-        <!-- محتوى لوحة المشرف بعد تسجيل الدخول -->
-        <div id="admin-dashboard-content" class="hidden space-y-6">
-
-            <!-- ترويسة الطباعة الرسمية (تظهر فقط عند الطباعة) -->
-            <div class="hidden print-only border-b-2 border-slate-800 pb-4 mb-6">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <p class="text-xs font-bold">المملكة العربية السعودية - وزارة التعليم</p>
-                        <h1 class="text-lg font-black mt-0.5">مدرسة ابن خلدون الابتدائية</h1>
-                        <p class="text-sm font-bold text-slate-700">تقرير إحصائيات وحجوزات مركز مصادر التعلم</p>
-                    </div>
-                    <div class="text-left text-xs font-bold space-y-1">
-                        <p id="print-hijri-date"></p>
-                        <p id="print-gregorian-date"></p>
-                        <p>: أ. جعفر غزوي</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- شريط أدوات المشرف العلوي -->
-            <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 no-print">
-                <div class="flex items-center gap-3">
-                    <div class="w-12 h-12 rounded-2xl bg-moe-100 text-moe-800 flex items-center justify-center text-xl shrink-0">
-                        <i class="fa-solid fa-user-tie"></i>
-                    </div>
-                    <div>
-                        <h2 class="text-lg sm:text-xl font-black text-slate-900">لوحة تحكم المشرف والتقارير</h2>
-                        <p class="text-xs text-slate-500">أهلاً بك <strong class="text-moe-700">أستاذ جعفر غزوي</strong> — إدارة طلبات الحجز، الاعتمادات، والتقارير الإحصائية.</p>
-                    </div>
-                </div>
-
-                <!-- تبويبات المشرف الداخلية -->
-                <div class="flex flex-wrap items-center gap-2">
-                    <div class="bg-slate-100 p-1 rounded-xl flex items-center border border-slate-200">
-                        <button id="admin-tab-approvals" onclick="switchAdminSubTab('approvals')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-extrabold transition bg-white text-moe-800 shadow-xs flex items-center gap-1.5 cursor-pointer">
-                            <i class="fa-solid fa-clipboard-check text-amber-500"></i>
-                            <span>الطلبات والاعتماد</span>
-                            <span id="tab-pending-count" class="bg-amber-500 text-white text-[11px] px-1.5 py-0.2 rounded-full">0</span>
-                        </button>
-                        <button id="admin-tab-reports" onclick="switchAdminSubTab('reports')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900 flex items-center gap-1.5 cursor-pointer">
-                            <i class="fa-solid fa-chart-pie text-moe-600"></i>
-                            <span>التقارير والإحصائيات</span>
-                        </button>
-                        <button id="admin-tab-settings" onclick="switchAdminSubTab('settings')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900 flex items-center gap-1.5 cursor-pointer">
-                            <i class="fa-solid fa-gear text-slate-500"></i>
-                            <span>الإعدادات</span>
-                        </button>
-                    </div>
-
-                    <button onclick="openBookingModal(null, null, true)" class="bg-moe-700 hover:bg-moe-800 text-white px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 cursor-pointer">
-                        <i class="fa-solid fa-plus"></i>
-                        <span>حجز معتمد مباشر</span>
-                    </button>
-
-                    <button onclick="logoutAdmin()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-3 py-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer" title="قفل بوابة المشرف">
-                        <i class="fa-solid fa-right-from-bracket"></i>
-                    </button>
-                </div>
-            </section>
-
-            <!-- بطاقات المؤشرات الإحصائية السريعة (KPIs) -->
-            <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 print-card">
-                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-bold text-slate-500">إجمالي الحصص الأسبوعية</span>
-                        <span class="w-8 h-8 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center"><i class="fa-solid fa-grid-2"></i></span>
-                    </div>
-                    <p class="text-2xl font-black text-slate-900">35 <span class="text-xs font-semibold text-slate-500">حصة</span></p>
-                    <p class="text-[11px] text-slate-400 mt-1">5 أيام × 7 حصص دراسية</p>
-                </div>
-
-                <div class="bg-white rounded-2xl p-4 border border-emerald-200 shadow-xs">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-bold text-emerald-700">الحجوزات المعتمدة (الأحمر)</span>
-                        <span class="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center"><i class="fa-solid fa-circle-check"></i></span>
-                    </div>
-                    <p id="kpi-approved-count" class="text-2xl font-black text-rose-600">0</p>
-                    <p id="kpi-occupancy-rate" class="text-[11px] text-slate-500 mt-1">نسبة الإشغال: 0%</p>
-                </div>
-
-                <div class="bg-white rounded-2xl p-4 border border-amber-200 shadow-xs">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-bold text-amber-700">بانتظار الاعتماد (البرتقالي)</span>
-                        <span class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center"><i class="fa-solid fa-hourglass-half"></i></span>
-                    </div>
-                    <p id="kpi-pending-count" class="text-2xl font-black text-amber-600">0</p>
-                    <p class="text-[11px] text-slate-500 mt-1">طلبات تحتاج موافقة المشرف</p>
-                </div>
-
-                <div class="bg-white rounded-2xl p-4 border border-moe-200 shadow-xs">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-bold text-moe-800">المواعيد المتاحة (الأخضر)</span>
-                        <span class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center"><i class="fa-solid fa-calendar-check"></i></span>
-                    </div>
-                    <p id="kpi-available-count" class="text-2xl font-black text-emerald-600">35</p>
-                    <p class="text-[11px] text-slate-500 mt-1">متوفرة لحجز المعلمين</p>
-                </div>
-            </section>
-
-            <!-- القسم الفرعي (أ): إدارة الطلبات والاعتماد -->
-            <div id="admin-section-approvals" class="space-y-6">
-                <!-- قائمة الطلبات المعلقة بانتظار الاعتماد -->
-                <section class="bg-white rounded-2xl shadow-sm border border-amber-200 overflow-hidden">
-                    <div class="p-4 sm:p-5 bg-amber-50/80 border-b border-amber-200 flex items-center justify-between">
-                        <div>
-                            <h3 class="text-base font-black text-amber-950 flex items-center gap-2">
-                                <span class="w-3 h-3 rounded-full bg-amber-500 animate-ping"></span>
-                                طلبات الحجز المعلقة (بانتظار اعتماد الأستاذ جعفر غزوي)
-                            </h3>
-                            <p class="text-xs text-amber-800 mt-0.5">عند اعتماد الطلب يتحول لونه إلى الأحمر (محجوز ومؤكد) في جدول المعلمين فوراً.</p>
-                        </div>
-                    </div>
-
-                    <div id="pending-requests-container" class="p-4 sm:p-5">
-                        <!-- يُبنى ديناميكياً -->
-                    </div>
-                </section>
-
-                <!-- الجدول الأسبوعي للمشرف (للتحكم السريع في أي حصة) -->
-                <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                    <div class="p-4 sm:p-5 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <div>
-                            <h3 class="text-base font-black text-slate-900">جدول المتابعة الأسبوعي للمشرف (إدارة مباشرة)</h3>
-                            <p class="text-xs text-slate-500">انقر على أي حصة لاعتمادها، تعديلها، إلغائها، أو حجزها مباشرة.</p>
-                        </div>
-                    </div>
-
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-right border-collapse min-w-[880px]">
-                            <thead>
-                                <tr id="admin-weekly-thead" class="bg-slate-100 text-slate-800 text-xs sm:text-sm border-b border-slate-200">
-                                    <!-- يُبنى ديناميكياً -->
-                                </tr>
-                            </thead>
-                            <tbody id="admin-weekly-tbody" class="divide-y divide-slate-200 text-xs sm:text-sm">
-                                <!-- يُبنى ديناميكياً -->
-                            </tbody>
-                        </table>
-                    </div>
-                </section>
-            </div>
-
-            <!-- القسم الفرعي (ب): التقارير والإحصائيات والرسوم البيانية -->
-            <div id="admin-section-reports" class="hidden space-y-6">
-                <!-- شريط التصفية والتصدير والطباعة -->
-                <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-4 no-print">
-                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-                        <div>
-                            <h3 class="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
-                                <i class="fa-solid fa-file-chart-column text-moe-700"></i>
-                                مركز التقارير والإحصائيات التفصيلية
-                            </h3>
-                            <p class="text-xs text-slate-500">تصفية السجلات وتصديرها بصيغة Excel/CSV أو طباعة تقرير رسمي.</p>
-                        </div>
-
-                        <div class="flex flex-wrap items-center gap-2">
-                            <button onclick="exportReportCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 cursor-pointer">
-                                <i class="fa-solid fa-file-excel"></i>
-                                <span>تصدير Excel (CSV)</span>
-                            </button>
-                            <button onclick="window.print()" class="bg-slate-800 hover:bg-slate-900 text-white px-3.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 cursor-pointer">
-                                <i class="fa-solid fa-print"></i>
-                                <span>طباعة التقرير الرسمي</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- فلاتر التقرير -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-slate-100">
-                        <div>
-                            <label class="block text-xs font-bold text-slate-600 mb-1">نطاق العرض</label>
-                            <select id="rep-filter-scope" onchange="renderReportsSection()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold outline-none">
-                                <option value="WEEK">الأسبوع المعروض حالياً</option>
-                                <option value="ALL">جميع السجلات المسجلة</option>
-                            </select>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-bold text-slate-600 mb-1">تصفية حسب الحالة</label>
-                            <select id="rep-filter-status" onchange="renderReportsSection()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold outline-none">
-                                <option value="ALL">جميع الحالات</option>
-                                <option value="approved">المعتمدة فقط (الأحمر)</option>
-                                <option value="pending">بانتظار الاعتماد (البرتقالي)</option>
-                            </select>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-bold text-slate-600 mb-1">تصفية حسب الفصل</label>
-                            <select id="rep-filter-class" onchange="renderReportsSection()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold outline-none">
-                                <option value="ALL">جميع الفصول (15)</option>
-                            </select>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-bold text-slate-600 mb-1">بحث باسم المعلم</label>
-                            <input type="text" id="rep-filter-teacher" oninput="renderReportsSection()" placeholder="اكتب اسم المعلم..."
-                                class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold outline-none">
-                        </div>
-                    </div>
-                </section>
-
-                <!-- الرسوم البيانية التفاعلية -->
-                <section class="grid grid-cols-1 lg:grid-cols-3 gap-4 print-card">
-                    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
-                        <h4 class="text-xs sm:text-sm font-black text-slate-800 mb-3 flex items-center gap-1.5">
-                            <i class="fa-solid fa-chart-bar text-moe-600"></i>
-                            توزيع الحجوزات حسب أيام الأسبوع
-                        </h4>
-                        <div class="h-52">
-                            <canvas id="chart-days"></canvas>
-                        </div>
-                    </div>
-
-                    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
-                        <h4 class="text-xs sm:text-sm font-black text-slate-800 mb-3 flex items-center gap-1.5">
-                            <i class="fa-solid fa-graduation-cap text-amber-500"></i>
-                            توزيع الاستخدام حسب الصفوف (رابع / خامس / سادس)
-                        </h4>
-                        <div class="h-52">
-                            <canvas id="chart-grades"></canvas>
-                        </div>
-                    </div>
-
-                    <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
-                        <h4 class="text-xs sm:text-sm font-black text-slate-800 mb-3 flex items-center gap-1.5">
-                            <i class="fa-solid fa-trophy text-emerald-600"></i>
-                            أكثر المعلمين تفعيلاً للمركز
-                        </h4>
-                        <div id="top-teachers-list" class="space-y-2.5 max-h-52 overflow-y-auto pr-1">
-                            <!-- يُبنى ديناميكياً -->
-                        </div>
-                    </div>
-                </section>
-
-                <!-- جدول سجل الحجوزات المفصل -->
-                <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden print-card">
-                    <div class="p-4 sm:p-5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-                        <h3 class="text-sm sm:text-base font-black text-slate-900">سجل الحجوزات التفصيلي</h3>
-                        <span id="report-records-count" class="text-xs font-extrabold bg-moe-100 text-moe-900 px-3 py-1 rounded-full">0 سجل</span>
-                    </div>
-
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-right border-collapse">
-                            <thead>
-                                <tr class="bg-slate-100 text-slate-700 text-xs border-b border-slate-200">
-                                    <th class="p-3 font-extrabold">#</th>
-                                    <th class="p-3 font-extrabold">اليوم والتاريخ</th>
-                                    <th class="p-3 font-extrabold">الحصة</th>
-                                    <th class="p-3 font-extrabold">اسم المعلم</th>
-                                    <th class="p-3 font-extrabold">الصف والفصل</th>
-                                    <th class="p-3 font-extrabold">سبب الحجز / الوسائل</th>
-                                    <th class="p-3 font-extrabold">الحالة</th>
-                                    <th class="p-3 font-extrabold no-print">إجراءات</th>
-                                </tr>
-                            </thead>
-                            <tbody id="reports-table-tbody" class="divide-y divide-slate-200 text-xs">
-                                <!-- يُبنى ديناميكياً -->
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <!-- تذييل التوقيع للطباعة -->
-                    <div class="hidden print-only p-6 mt-6 border-t border-slate-300 flex justify-between text-xs font-extrabold">
-                        <div>أمين مركز مصادر التعلم: الأستاذ جعفر غزوي</div>
-                        <div>ختم واعتماد إدارة مدرسة ابن خلدون الابتدائية</div>
-                    </div>
-                </section>
-            </div>
-
-            <!-- القسم الفرعي (ج): إعدادات المشرف -->
-            <div id="admin-section-settings" class="hidden grid grid-cols-1 md:grid-cols-2 gap-6">
-                <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
-                    <h3 class="text-base font-black text-slate-900 flex items-center gap-2">
-                        <i class="fa-solid fa-key text-amber-500"></i>
-                        تغيير رمز دخول المشرف
-                    </h3>
-                    <form onsubmit="updateAdminPin(event)" class="space-y-3">
-                        <div>
-                            <label class="block text-xs font-bold text-slate-600 mb-1">رمز المرور الجديد (4 أرقام على الأقل)</label>
-                            <input type="text" id="new-admin-pin" required minlength="4" placeholder="أدخل الرمز الجديد..."
-                                class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold outline-none focus:ring-2 focus:ring-moe-600">
-                        </div>
-                        <button type="submit" class="bg-moe-700 hover:bg-moe-800 text-white px-4 py-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer">
-                            حفظ الرمز الجديد
-                        </button>
-                    </form>
-                </section>
-
-                <section class="bg-white rounded-2xl shadow-sm border border-rose-200 p-5 space-y-4">
-                    <h3 class="text-base font-black text-rose-800 flex items-center gap-2">
-                        <i class="fa-solid fa-broom text-rose-600"></i>
-                        إدارة بيانات الأسبوع الدراسي
-                    </h3>
-                    <p class="text-xs text-slate-600 leading-relaxed">
-                        يمكنك تصفير حجوزات الأسبوع المعروض حالياً لإعادة جميع الحصص إلى اللون الأخضر (متاح) عند بداية أسبوع دراسي جديد.
-                    </p>
-                    <button onclick="confirmClearCurrentWeek()" class="bg-rose-600 hover:bg-rose-700 text-white px-4 py-2.5 rounded-xl text-xs font-extrabold transition flex items-center gap-2 cursor-pointer">
-                        <i class="fa-solid fa-trash-can"></i>
-                        <span>تصفير حجوزات الأسبوع المعروض</span>
-                    </button>
-                </section>
-            </div>
+    <!-- شريط اختيار التاريخ ودليل الألوان -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 mb-6 no-print">
+      <div class="flex flex-col lg:flex-row items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-3 w-full lg:w-auto justify-center lg:justify-start">
+          <label for="bookingDate" class="font-bold text-slate-700 text-sm">📅 تاريخ الحجز:</label>
+          <input type="date" id="bookingDate" class="border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold text-emerald-900 focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+          <div id="formattedDates" class="text-xs md:text-sm bg-emerald-50 text-emerald-900 border border-emerald-200 px-3 py-2 rounded-xl font-bold"></div>
         </div>
-    </main>
 
-    <!-- ===================================================================== -->
-    <!-- النافذة المنبثقة (1): نموذج حجز موعد جديد / تعديل حجز -->
-    <!-- ===================================================================== -->
-    <div id="booking-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden animate-fade-in">
-            <div class="bg-gradient-to-l from-moe-900 to-teal-800 px-6 py-4 text-white flex items-center justify-between border-b-4 border-gold-500">
-                <div class="flex items-center gap-2.5">
-                    <i class="fa-solid fa-calendar-plus text-gold-400 text-lg"></i>
-                    <h3 id="booking-modal-title" class="text-base sm:text-lg font-black">حجز موعد بمركز مصادر التعلم</h3>
-                </div>
-                <button onclick="closeModal('booking-modal')" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="p-5 sm:p-6 space-y-4 max-h-[85vh] overflow-y-auto">
-                <input type="hidden" id="edit-booking-id" value="">
-                <input type="hidden" id="direct-admin-approval" value="false">
-
-                <!-- اسم المعلم -->
-                <div>
-                    <label for="teacher-name-input" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">
-                        اسم المعلم <span class="text-rose-500">*</span>
-                    </label>
-                    <input type="text" id="teacher-name-input" required placeholder="مثال: أ. محمد بن عبدالله العتيبي"
-                        class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold focus:bg-white focus:ring-2 focus:ring-moe-500 outline-none">
-                </div>
-
-                <!-- الفصل الدراسي (الفصول الـ 15: رابع، خامس، سادس أ - هـ) -->
-                <div>
-                    <label for="class-select" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">
-                        الصف والفصل الدراسي (15 فصلاً) <span class="text-rose-500">*</span>
-                    </label>
-                    <select id="class-select" required
-                        class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold text-slate-800 focus:bg-white focus:ring-2 focus:ring-moe-500 outline-none cursor-pointer">
-                        <option value="" disabled selected>اختر الفصل الدراسي...</option>
-                    </select>
-                </div>
-
-                <!-- اليوم والتاريخ + الحصة -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                        <label for="booking-date-select" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">
-                            اليوم والتاريخ <span class="text-rose-500">*</span>
-                        </label>
-                        <select id="booking-date-select" onchange="checkSlotConflictLive()" required
-                            class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-bold text-slate-800 focus:bg-white focus:ring-2 focus:ring-moe-500 outline-none cursor-pointer">
-                        </select>
-                    </div>
-
-                    <div>
-                        <label for="booking-period-select" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">
-                            الحصة الدراسية <span class="text-rose-500">*</span>
-                        </label>
-                        <select id="booking-period-select" onchange="checkSlotConflictLive()" required
-                            class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-bold text-slate-800 focus:bg-white focus:ring-2 focus:ring-moe-500 outline-none cursor-pointer">
-                            <option value="1">الحصة الأولى (1)</option>
-                            <option value="2">الحصة الثانية (2)</option>
-                            <option value="3">الحصة الثالثة (3)</option>
-                            <option value="4">الحصة الرابعة (4)</option>
-                            <option value="5">الحصة الخامسة (5)</option>
-                            <option value="6">الحصة السادسة (6)</option>
-                            <option value="7">الحصة السابعة (7)</option>
-                        </select>
-                    </div>
-                </div>
-
-                <!-- تنبيه منع التعارض التلقائي + اقتراح الحصص البديلة -->
-                <div id="conflict-warning-box" class="hidden rounded-2xl bg-rose-50 border border-rose-300 p-3.5 space-y-2">
-                    <div class="flex items-start gap-2 text-rose-800 text-xs font-extrabold">
-                        <i class="fa-solid fa-triangle-exclamation text-rose-600 text-base mt-0.5"></i>
-                        <span id="conflict-warning-text">هذا الموعد محجوز مسبقاً!</span>
-                    </div>
-                    <div id="alternative-slots-container" class="pt-1">
-                        <!-- أزرار الحصص البديلة المتاحة في نفس اليوم -->
-                    </div>
-                </div>
-
-                <!-- سبب الحجز / الوسائل المطلوبة -->
-                <div>
-                    <label for="booking-reason-input" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">
-                        سبب الحجز / الوسائل التعليمية المطلوبة <span class="text-rose-500">*</span>
-                    </label>
-                    <textarea id="booking-reason-input" rows="2" required placeholder="مثال: درس تطبيقي باستخدام السبورة الذكية، عرض مرئي، حصة مطالعة..."
-                        class="w-full px-4 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold focus:bg-white focus:ring-2 focus:ring-moe-500 outline-none"></textarea>
-                    <!-- اختصارات سريعة للأسباب الشائعة -->
-                    <div class="flex flex-wrap gap-1.5 mt-2">
-                        <button type="button" onclick="fillQuickReason('درس تطبيقي باستخدام السبورة التفاعلية')" class="text-[11px] bg-slate-100 hover:bg-moe-50 hover:text-moe-800 text-slate-600 px-2.5 py-1 rounded-lg font-bold transition cursor-pointer">+ السبورة التفاعلية</button>
-                        <button type="button" onclick="fillQuickReason('عرض مرئي / فيديو تعليمي')" class="text-[11px] bg-slate-100 hover:bg-moe-50 hover:text-moe-800 text-slate-600 px-2.5 py-1 rounded-lg font-bold transition cursor-pointer">+ عرض مرئي</button>
-                        <button type="button" onclick="fillQuickReason('حصة قراءة حرة ومطالعة في المكتبة')" class="text-[11px] bg-slate-100 hover:bg-moe-50 hover:text-moe-800 text-slate-600 px-2.5 py-1 rounded-lg font-bold transition cursor-pointer">+ قراءة ومطالعة</button>
-                        <button type="button" onclick="fillQuickReason('استخدام أجهزة الحاسب والبحث العلمي')" class="text-[11px] bg-slate-100 hover:bg-moe-50 hover:text-moe-800 text-slate-600 px-2.5 py-1 rounded-lg font-bold transition cursor-pointer">+ أجهزة الحاسب</button>
-                    </div>
-                </div>
-
-                <div class="pt-2 flex items-center justify-end gap-2 border-t border-slate-100">
-                    <button type="button" onclick="closeModal('booking-modal')"
-                        class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition cursor-pointer">
-                        إلغاء
-                    </button>
-                    <button type="submit" id="booking-submit-btn"
-                        class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow-md transition flex items-center gap-2 cursor-pointer">
-                        <i class="fa-solid fa-paper-plane"></i>
-                        <span>إرسال طلب الحجز</span>
-                    </button>
-                </div>
-            </form>
+        <div class="flex flex-wrap items-center justify-center gap-3 text-xs md:text-sm font-bold">
+          <span class="flex items-center gap-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200 px-3 py-1.5 rounded-xl">
+            <span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span> متاح للحجز
+          </span>
+          <span class="flex items-center gap-1.5 bg-amber-50 text-amber-800 border border-amber-200 px-3 py-1.5 rounded-xl">
+            <span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span> قيد الانتظار
+          </span>
+          <span class="flex items-center gap-1.5 bg-rose-50 text-rose-800 border border-rose-200 px-3 py-1.5 rounded-xl">
+            <span class="w-3 h-3 rounded-full bg-rose-600 inline-block"></span> محجوز ومؤكد
+          </span>
         </div>
+      </div>
+    </section>
+
+    <!-- شريط أدوات المشرف (يظهر عند تسجيل الدخول فقط) -->
+    <section id="adminPanel" class="hidden bg-slate-900 text-white rounded-2xl p-4 mb-6 shadow-md no-print">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <div>
+          <h2 class="font-extrabold text-base text-emerald-400">وضع إدارة أمين المصادر (الاستاذ جعفر غزوي)</h2>
+          <p class="text-xs text-slate-300 mt-0.5">اضغط على أي حجز في الجدول لاعتماده، رفضه، أو تعديل حالته مباشرة، أو صدّر السجل الكامل.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="exportToExcel()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-xl text-xs md:text-sm font-bold transition">
+            📊 تصدير إلى Excel (CSV)
+          </button>
+          <button onclick="logoutAdmin()" class="bg-rose-600 hover:bg-rose-500 text-white px-4 py-2 rounded-xl text-xs md:text-sm font-bold transition">
+            تسجيل خروج المشرف
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- جدول الحصص والفصول -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-center border-collapse">
+          <thead>
+            <tr class="bg-emerald-900 text-white">
+              <th class="py-3.5 px-3 font-extrabold border-l border-emerald-800 sticky right-0 bg-emerald-900 z-10 min-w-[115px]">الفصل / الحصة</th>
+              <th class="py-3.5 px-2 font-bold border-l border-emerald-800 min-w-[125px]">الحصة الأولى</th>
+              <th class="py-3.5 px-2 font-bold border-l border-emerald-800 min-w-[125px]">الحصة الثانية</th>
+              <th class="py-3.5 px-2 font-bold border-l border-emerald-800 min-w-[125px]">الحصة الثالثة</th>
+              <th class="py-3.5 px-2 font-bold border-l border-emerald-800 min-w-[125px]">الحصة الرابعة</th>
+              <th class="py-3.5 px-2 font-bold border-l border-emerald-800 min-w-[125px]">الحصة الخامسة</th>
+              <th class="py-3.5 px-2 font-bold border-l border-emerald-800 min-w-[125px]">الحصة السادسة</th>
+              <th class="py-3.5 px-2 font-bold min-w-[125px]">الحصة السابعة</th>
+            </tr>
+          </thead>
+          <tbody id="scheduleBody" class="divide-y divide-slate-200">
+            <!-- يتم توليد الصفوف تلقائياً -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- تذييل الصفحة -->
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs md:text-sm text-slate-600 no-print mt-8">
+    <p class="font-bold text-emerald-900">مدرسة ابن خلدون الابتدائية &bull; نظام حجز مركز مصادر التعلم الإلكتروني</p>
+    <p class="mt-1 font-extrabold text-slate-800">اعداد وتنفيذ الاستاذ جعفر غزوي</p>
+  </footer>
+
+  <!-- نافذة طلب الحجز للمعلمين -->
+  <div id="bookingModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50 no-print">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+        <h3 class="text-lg font-extrabold text-emerald-900">حجز مركز مصادر التعلم</h3>
+        <button onclick="closeBookingModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+      </div>
+
+      <div id="slotSummary" class="bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-xl p-3 mb-4 text-sm font-bold text-center"></div>
+
+      <form id="bookingForm" onsubmit="submitBooking(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">اسم المعلم الثلاثي *</label>
+          <input type="text" id="teacherName" required placeholder="مثال: أ. محمد عبدالله السالم" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">المادة الدراسية *</label>
+          <input type="text" id="subjectName" required placeholder="مثال: لغتي / العلوم / الرياضيات" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">عنوان الدرس أو الوسيلة المطلوبة (اختياري)</label>
+          <input type="text" id="lessonTopic" placeholder="مثال: عرض تفاعلي / استخدام السبورة الذكية" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeBookingModal()" class="px-4 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100">إلغاء</button>
+          <button type="submit" id="submitBookingBtn" class="bg-emerald-700 hover:bg-emerald-600 text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow transition">إرسال طلب الحجز</button>
+        </div>
+      </form>
     </div>
+  </div>
 
-    <!-- ===================================================================== -->
-    <!-- النافذة المنبثقة (2): تفاصيل الحجز (وخيارات الاعتماد/التعديل للمشرف) -->
-    <!-- ===================================================================== -->
-    <div id="details-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden animate-fade-in">
-            <div id="details-modal-header" class="px-6 py-4 text-white flex items-center justify-between">
-                <h3 class="text-base font-black flex items-center gap-2">
-                    <i class="fa-solid fa-circle-info"></i>
-                    <span>تفاصيل حجز الحصة</span>
-                </h3>
-                <button onclick="closeModal('details-modal')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white cursor-pointer">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <div id="details-modal-body" class="p-6 space-y-3 text-sm">
-                <!-- يُبنى ديناميكياً -->
-            </div>
+  <!-- نافذة دخول المشرف -->
+  <div id="adminLoginModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50 no-print">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+        <h3 class="text-lg font-extrabold text-slate-900">دخول أمين مصادر التعلم</h3>
+        <button onclick="closeAdminModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+      </div>
+      <form onsubmit="verifyAdmin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">كلمة المرور الإدارية</label>
+          <input type="password" id="adminPasswordInput" required placeholder="أدخل كلمة المرور (الافتراضية: 1234)" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600" />
         </div>
+        <div class="flex items-center justify-end gap-2">
+          <button type="button" onclick="closeAdminModal()" class="px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-100">إلغاء</button>
+          <button type="submit" class="bg-emerald-800 hover:bg-emerald-700 text-white px-5 py-2 rounded-xl text-sm font-bold">دخول</button>
+        </div>
+      </form>
     </div>
+  </div>
 
-    <!-- ===================================================================== -->
-    <!-- النافذة المنبثقة (3): باركود QR لرابط حجز المعلمين -->
-    <!-- ===================================================================== -->
-    <div id="qr-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-sm overflow-hidden animate-fade-in text-center">
-            <div class="bg-moe-900 px-6 py-4 text-white flex items-center justify-between border-b-4 border-gold-500">
-                <h3 class="text-base font-black flex items-center gap-2">
-                    <i class="fa-solid fa-qrcode text-gold-400"></i>
-                    <span>باركود حجز المعلمين</span>
-                </h3>
-                <button onclick="closeModal('qr-modal')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white cursor-pointer">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <div class="p-6 space-y-4">
-                <p class="text-xs font-bold text-slate-600">
-                    امسح الرمز بكاميرا الجوال للدخول المباشر إلى صفحة حجز مركز مصادر التعلم بمدرسة ابن خلدون الابتدائية
-                </p>
-                <div id="qrcode-canvas-box" class="flex items-center justify-center p-4 bg-slate-50 rounded-2xl border border-slate-200 mx-auto w-fit"></div>
-                <button onclick="copyRoleLink('teacher')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs transition flex items-center justify-center gap-2 cursor-pointer">
-                    <i class="fa-solid fa-copy"></i>
-                    <span>نسخ رابط المعلمين المباشر</span>
-                </button>
-            </div>
-        </div>
+  <!-- نافذة إدارة الحجز للمشرف -->
+  <div id="manageModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50 no-print">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+        <h3 class="text-lg font-extrabold text-slate-900">إدارة حالة الحجز</h3>
+        <button onclick="closeManageModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+      </div>
+      <div id="manageDetails" class="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-5 text-sm space-y-1.5"></div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <button onclick="updateBookingStatus('confirmed')" class="bg-rose-600 hover:bg-rose-500 text-white py-2.5 px-3 rounded-xl text-xs font-bold transition">✅ اعتماد الحجز (أحمر)</button>
+        <button onclick="updateBookingStatus('pending')" class="bg-amber-500 hover:bg-amber-400 text-white py-2.5 px-3 rounded-xl text-xs font-bold transition">⏳ قيد الانتظار (برتقالي)</button>
+        <button onclick="deleteBooking()" class="bg-slate-700 hover:bg-slate-800 text-white py-2.5 px-3 rounded-xl text-xs font-bold transition">🗑️ إلغاء / إتاحة (أخضر)</button>
+      </div>
     </div>
-
-    <!-- ===================================================================== -->
-    <!-- النافذة المنبثقة (4): مربع تأكيد مخصص (بديل confirm) -->
-    <!-- ===================================================================== -->
-    <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-sm p-6 space-y-4 animate-fade-in">
-            <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl mx-auto">
-                <i class="fa-solid fa-triangle-exclamation"></i>
-            </div>
-            <div class="text-center space-y-1">
-                <h3 id="confirm-modal-title" class="text-base font-black text-slate-900">تأكيد الإجراء</h3>
-                <p id="confirm-modal-msg" class="text-xs text-slate-600 leading-relaxed"></p>
-            </div>
-            <div class="flex items-center gap-2 pt-2">
-                <button onclick="closeModal('confirm-modal')" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer">تراجع</button>
-                <button id="confirm-modal-yes-btn" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs cursor-pointer">نعم، تأكيد</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- إشعارات عائمة (Toast Notifications) -->
-    <!-- ===================================================================== -->
-    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none no-print"></div>
-
-    <!-- ===================================================================== -->
-    <!-- التذييل الرسمي -->
-    <!-- ===================================================================== -->
-    <footer class="bg-slate-900 text-slate-400 text-xs py-4 px-4 mt-10 border-t border-slate-800 no-print">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
-            <p class="font-semibold text-slate-300">
-                مركز مصادر التعلم • <span class="text-white font-extrabold">مدرسة ابن خلدون الابتدائية</span>
-            </p>
-            <p>
-                تصميم وتنفيذ : <span class="text-gold-400 font-extrabold">الأستاذ جعفر غزوي</span>
-            </p>
-        </div>
-    </footer>
-
-    <!-- ===================================================================== -->
-    <!-- المنطق البرمجي المتكامل (Firebase Firestore + LocalStorage + RTL) -->
-    <!-- ===================================================================== -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-        // ---------------------------------------------------------------------
-        // 1. الثوابت وإعدادات الفصول الـ 15 (رابع، خامس، سادس: أ - هـ)
-        // ---------------------------------------------------------------------
-        const DAYS_AR = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'];
-        const PERIODS = [1, 2, 3, 4, 5, 6, 7];
-        const PERIOD_NAMES = {
-            1: 'الحصة الأولى',
-            2: 'الحصة الثانية',
-            3: 'الحصة الثالثة',
-            4: 'الحصة الرابعة',
-            5: 'الحصة الخامسة',
-            6: 'الحصة السادسة',
-            7: 'الحصة السابعة'
-        };
-
-        const GRADE_GROUPS = [
-            {
-                grade: 'الصف الرابع الابتدائي',
-                shortGrade: 'الصف الرابع',
-                badgeColor: 'bg-sky-100 text-sky-900 border-sky-200',
-                rowTint: 'bg-sky-50/35',
-                classes: ['رابع / أ', 'رابع / ب', 'رابع / ج', 'رابع / د', 'رابع / هـ']
-            },
-            {
-                grade: 'الصف الخامس الابتدائي',
-                shortGrade: 'الصف الخامس',
-                badgeColor: 'bg-emerald-100 text-emerald-900 border-emerald-200',
-                rowTint: 'bg-emerald-50/35',
-                classes: ['خامس / أ', 'خامس / ب', 'خامس / ج', 'خامس / د', 'خامس / هـ']
-            },
-            {
-                grade: 'الصف السادس الابتدائي',
-                shortGrade: 'الصف السادس',
-                badgeColor: 'bg-amber-100 text-amber-900 border-amber-200',
-                rowTint: 'bg-amber-50/35',
-                classes: ['سادس / أ', 'سادس / ب', 'سادس / ج', 'سادس / د', 'سادس / هـ']
-            }
-        ];
-
-        const LOCAL_BOOKINGS_KEY = 'ibn_khaldun_lrc_bookings_final_v1';
-        const LOCAL_PIN_KEY = 'ibn_khaldun_lrc_admin_pin_final_v1';
-
-        // حالة التطبيق
-        let db = null;
-        let auth = null;
-        let currentUser = null;
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'ibn-khaldun-lrc';
-        let useCloud = false;
-
-        let allBookings = [];
-        let adminPin = localStorage.getItem(LOCAL_PIN_KEY) || '1234';
-        let isAdminAuthenticated = false;
-        let currentPortal = 'teacher';
-        let teacherSubView = 'weekly';
-        let weekOffset = 0;
-        let currentWeekDays = [];
-        let selectedMatrixDateStr = '';
-
-        // مراجع الرسوم البيانية
-        let daysChartInstance = null;
-        let gradesChartInstance = null;
-
-        // ---------------------------------------------------------------------
-        // 2. إدارة التواريخ الفعلية (هجري أم القرى + ميلادي + أيام الأسبوع)
-        // ---------------------------------------------------------------------
-        function formatHijriDate(dateObj) {
-            try {
-                return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', {
-                    day: 'numeric',
-                    month: 'long',
-                    year: 'numeric'
-                }).format(dateObj) + ' هـ';
-            } catch (e) {
-                return dateObj.toLocaleDateString('ar-SA');
-            }
-        }
-
-        function formatGregorianDate(dateObj) {
-            try {
-                return new Intl.DateTimeFormat('ar-SA-u-ca-gregory', {
-                    day: 'numeric',
-                    month: 'long',
-                    year: 'numeric'
-                }).format(dateObj) + ' م';
-            } catch (e) {
-                return dateObj.toISOString().split('T')[0];
-            }
-        }
-
-        function formatShortNumericDate(dateObj) {
-            const y = dateObj.getFullYear();
-            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
-            const d = String(dateObj.getDate()).padStart(2, '0');
-            return `${y}-${m}-${d}`;
-        }
-
-        function formatShortHijri(dateObj) {
-            try {
-                return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', {
-                    day: 'numeric',
-                    month: 'short'
-                }).format(dateObj);
-            } catch (e) {
-                return '';
-            }
-        }
-
-        function initLiveHeaderDates() {
-            const now = new Date();
-            const dayName = new Intl.DateTimeFormat('ar-SA', { weekday: 'long' }).format(now);
-            const hijriStr = formatHijriDate(now);
-            const gregStr = formatGregorianDate(now);
-
-            document.getElementById('live-day-name').textContent = dayName;
-            document.getElementById('live-hijri-date').textContent = hijriStr;
-            document.getElementById('live-gregorian-date').textContent = gregStr;
-
-            const pHijri = document.getElementById('print-hijri-date');
-            const pGreg = document.getElementById('print-gregorian-date');
-            if (pHijri) pHijri.textContent = `التاريخ الهجري: ${hijriStr}`;
-            if (pGreg) pGreg.textContent = `التاريخ الميلادي: ${gregStr}`;
-        }
-
-        function computeSchoolWeekDays(offsetWeeks = 0) {
-            const today = new Date();
-            today.setHours(12, 0, 0, 0);
-            const dayOfWeek = today.getDay(); // 0 = الأحد ... 6 = السبت
-            // إذا كان اليوم الجمعة (5) أو السبت (6)، ننتقل تلقائياً للأحد القادم كافتراضي للأسبوع الحالي
-            const diffToSunday = (dayOfWeek === 5 || dayOfWeek === 6) ? (7 - dayOfWeek) : -dayOfWeek;
-
-            const sunday = new Date(today);
-            sunday.setDate(today.getDate() + diffToSunday + (offsetWeeks * 7));
-
-            const todayIso = formatShortNumericDate(today);
-            const daysList = [];
-
-            for (let i = 0; i < 5; i++) {
-                const d = new Date(sunday);
-                d.setDate(sunday.getDate() + i);
-                const iso = formatShortNumericDate(d);
-                daysList.push({
-                    dayIndex: i,
-                    dayName: DAYS_AR[i],
-                    dateObj: d,
-                    isoDate: iso,
-                    hijriShort: formatShortHijri(d),
-                    gregShort: `${d.getDate()}/${d.getMonth() + 1}`,
-                    isToday: iso === todayIso
-                });
-            }
-            return daysList;
-        }
-
-        function refreshWeekContext() {
-            currentWeekDays = computeSchoolWeekDays(weekOffset);
-            const first = currentWeekDays[0];
-            const last = currentWeekDays[4];
-            document.getElementById('week-range-label').textContent =
-                `من ${first.dayName} (${first.hijriShort} / ${first.gregShort}) إلى ${last.dayName} (${last.hijriShort} / ${last.gregShort})`;
-
-            if (!currentWeekDays.some(d => d.isoDate === selectedMatrixDateStr)) {
-                const todayMatch = currentWeekDays.find(d => d.isToday);
-                selectedMatrixDateStr = todayMatch ? todayMatch.isoDate : currentWeekDays[0].isoDate;
-            }
-
-            populateBookingDateDropdown();
-        }
-
-        window.changeWeek = function(delta) {
-            weekOffset += delta;
-            refreshWeekContext();
-            renderAll();
-        };
-
-        window.resetToCurrentWeek = function() {
-            weekOffset = 0;
-            refreshWeekContext();
-            renderAll();
-        };
-
-        // ---------------------------------------------------------------------
-        // 3. المحرك المزدوج للتخزين (LocalStorage الفوري + Firebase Firestore)
-        // ---------------------------------------------------------------------
-        function loadLocalCache() {
-            try {
-                const raw = localStorage.getItem(LOCAL_BOOKINGS_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    if (Array.isArray(parsed)) {
-                        allBookings = parsed;
-                        return;
-                    }
-                }
-            } catch (e) {
-                console.warn('Local cache read skipped:', e);
-            }
-            seedInitialDemoData();
-            saveLocalCache();
-        }
-
-        function saveLocalCache() {
-            try {
-                localStorage.setItem(LOCAL_BOOKINGS_KEY, JSON.stringify(allBookings));
-            } catch (e) {
-                console.warn('Local cache write skipped:', e);
-            }
-        }
-
-        function seedInitialDemoData() {
-            if (allBookings.length > 0) return;
-            const d0 = currentWeekDays[0]?.isoDate || '2026-11-29';
-            const d1 = currentWeekDays[1]?.isoDate || '2026-11-30';
-            const d2 = currentWeekDays[2]?.isoDate || '2026-12-01';
-            allBookings = [
-                {
-                    id: 'demo-1',
-                    date: d0,
-                    dayName: 'الأحد',
-                    period: 2,
-                    teacherName: 'أ. محمد العتيبي',
-                    className: 'رابع / أ',
-                    reason: 'درس تطبيقي باستخدام السبورة التفاعلية',
-                    status: 'approved'
-                },
-                {
-                    id: 'demo-2',
-                    date: d1,
-                    dayName: 'الاثنين',
-                    period: 3,
-                    teacherName: 'أ. سالم القحطاني',
-                    className: 'خامس / ج',
-                    reason: 'عرض مرئي / فيديو تعليمي',
-                    status: 'pending'
-                },
-                {
-                    id: 'demo-3',
-                    date: d2,
-                    dayName: 'الثلاثاء',
-                    period: 4,
-                    teacherName: 'أ. عبدالله الزهراني',
-                    className: 'سادس / ب',
-                    reason: 'حصة قراءة حرة ومطالعة في المكتبة',
-                    status: 'approved'
-                }
-            ];
-        }
-
-        async function initCloudSync() {
-            loadLocalCache();
-            updateSyncBadge(false);
-            renderAll();
-
-            try {
-                if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
-                const firebaseConfig = JSON.parse(__firebase_config);
-                if (!firebaseConfig || !firebaseConfig.apiKey) return;
-
-                const app = initializeApp(firebaseConfig);
-                auth = getAuth(app);
-                db = getFirestore(app);
-
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
-
-                onAuthStateChanged(auth, (user) => {
-                    currentUser = user;
-                    if (user) {
-                        useCloud = true;
-                        updateSyncBadge(true);
-                        subscribeToCloudData();
-                    }
-                });
-            } catch (err) {
-                console.warn('Cloud sync fallback to local:', err);
-                useCloud = false;
-                updateSyncBadge(false);
-            }
-        }
-
-        function updateSyncBadge(connected) {
-            const badge = document.getElementById('sync-status-badge');
-            const dot = document.getElementById('sync-status-dot');
-            const text = document.getElementById('sync-status-text');
-            if (!badge || !text) return;
-
-            if (connected) {
-                badge.className = 'inline-flex items-center gap-1.5 bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 px-2.5 py-1 rounded-full font-bold';
-                if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-ping';
-                text.textContent = 'متصل سحابياً (مزامنة لحظية)';
-            } else {
-                badge.className = 'inline-flex items-center gap-1.5 bg-sky-500/20 text-sky-200 border border-sky-400/30 px-2.5 py-1 rounded-full font-bold';
-                if (dot) dot.className = 'w-2 h-2 rounded-full bg-sky-400';
-                text.textContent = 'جاهز للحجز الفوري (حفظ تلقائي)';
-            }
-        }
-
-        function subscribeToCloudData() {
-            if (!db || !currentUser) return;
-
-            const bookingsCol = collection(db, 'artifacts', appId, 'public', 'data', 'lrc_bookings');
-            onSnapshot(bookingsCol, (snapshot) => {
-                const list = [];
-                snapshot.forEach((docSnap) => {
-                    list.push({ id: docSnap.id, ...docSnap.data() });
-                });
-                allBookings = list;
-                saveLocalCache();
-                renderAll();
-            }, (error) => {
-                console.warn('Firestore snapshot error:', error);
-                useCloud = false;
-                updateSyncBadge(false);
-            });
-
-            const settingsDoc = doc(db, 'artifacts', appId, 'public', 'data', 'lrc_settings', 'config');
-            onSnapshot(settingsDoc, (docSnap) => {
-                if (docSnap.exists() && docSnap.data().adminPin) {
-                    adminPin = String(docSnap.data().adminPin);
-                    localStorage.setItem(LOCAL_PIN_KEY, adminPin);
-                }
-            }, (error) => {
-                console.warn('Settings snapshot skipped:', error);
-            });
-        }
-
-        // ---------------------------------------------------------------------
-        // 4. عمليات إدارة الحجوزات (إنشاء، تعديل، اعتماد، حذف)
-        // ---------------------------------------------------------------------
-        async function saveBookingRecord(record, editId = '') {
-            if (editId) {
-                if (useCloud && db && currentUser && !editId.startsWith('bk-') && !editId.startsWith('demo-')) {
-                    try {
-                        await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'lrc_bookings', editId), record);
-                        return;
-                    } catch (e) {}
-                }
-                const idx = allBookings.findIndex(b => b.id === editId);
-                if (idx !== -1) allBookings[idx] = { ...allBookings[idx], ...record };
-                saveLocalCache();
-                renderAll();
-                return;
-            }
-
-            if (useCloud && db && currentUser) {
-                try {
-                    const bookingsCol = collection(db, 'artifacts', appId, 'public', 'data', 'lrc_bookings');
-                    await addDoc(bookingsCol, record);
-                    return;
-                } catch (e) {}
-            }
-            allBookings.push({
-                id: 'bk-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-                ...record
-            });
-            saveLocalCache();
-            renderAll();
-        }
-
-        window.approveBooking = async function(bookingId) {
-            if (useCloud && db && currentUser && !bookingId.startsWith('bk-') && !bookingId.startsWith('demo-')) {
-                try {
-                    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'lrc_bookings', bookingId), { status: 'approved' });
-                    showToast('تم اعتماد الحجز وتحويله إلى اللون الأحمر (محجوز ومؤكد).', 'success');
-                    closeModal('details-modal');
-                    return;
-                } catch (e) {}
-            }
-            const item = allBookings.find(b => b.id === bookingId);
-            if (item) item.status = 'approved';
-            saveLocalCache();
-            renderAll();
-            closeModal('details-modal');
-            showToast('تم اعتماد الحجز وتحويله إلى اللون الأحمر (محجوز ومؤكد).', 'success');
-        };
-
-        window.deleteBooking = async function(bookingId) {
-            if (useCloud && db && currentUser && !bookingId.startsWith('bk-') && !bookingId.startsWith('demo-')) {
-                try {
-                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'lrc_bookings', bookingId));
-                    showToast('تم حذف الحجز وإعادة الحصة إلى اللون الأخضر (متاح).', 'info');
-                    closeModal('details-modal');
-                    return;
-                } catch (e) {}
-            }
-            allBookings = allBookings.filter(b => b.id !== bookingId);
-            saveLocalCache();
-            renderAll();
-            closeModal('details-modal');
-            showToast('تم حذف الحجز وإعادة الحصة إلى اللون الأخضر (متاح).', 'info');
-        };
-
-        window.updateAdminPin = async function(event) {
-            event.preventDefault();
-            const newPin = document.getElementById('new-admin-pin').value.trim();
-            if (newPin.length < 4) {
-                showToast('يجب أن يتكون الرمز من 4 خانات على الأقل.', 'error');
-                return;
-            }
-            adminPin = newPin;
-            localStorage.setItem(LOCAL_PIN_KEY, newPin);
-            if (useCloud && db && currentUser) {
-                try {
-                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'lrc_settings', 'config'), { adminPin: newPin }, { merge: true });
-                } catch (e) {}
-            }
-            document.getElementById('new-admin-pin').value = '';
-            showToast('تم تحديث رمز دخول المشرف بنجاح.', 'success');
-        };
-
-        window.confirmClearCurrentWeek = function() {
-            const weekDates = currentWeekDays.map(d => d.isoDate);
-            const targetBookings = allBookings.filter(b => weekDates.includes(b.date));
-            if (targetBookings.length === 0) {
-                showToast('لا توجد حجوزات في الأسبوع المعروض حالياً.', 'info');
-                return;
-            }
-            openConfirmModal(
-                'تصفير حجوزات الأسبوع',
-                `سيتم حذف (${targetBookings.length}) حجز من الأسبوع المعروض حالياً وإعادة جميع الحصص إلى متاح (الأخضر). هل أنت متأكد؟`,
-                async () => {
-                    for (const b of targetBookings) {
-                        if (useCloud && db && currentUser && !b.id.startsWith('bk-') && !b.id.startsWith('demo-')) {
-                            try {
-                                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'lrc_bookings', b.id));
-                            } catch (e) {}
-                        }
-                    }
-                    allBookings = allBookings.filter(b => !weekDates.includes(b.date));
-                    saveLocalCache();
-                    renderAll();
-                    showToast('تم تصفير حجوزات الأسبوع بنجاح.', 'success');
-                }
-            );
-        };
-
-        // ---------------------------------------------------------------------
-        // 5. التبديل بين بوابة المعلمين وبوابة المشرف المستقلة + QR Code
-        // ---------------------------------------------------------------------
-        function getShareUrl(role = 'teacher') {
-            let baseUrl = window.location.href.split('?')[0].split('#')[0];
-            if (!baseUrl || baseUrl.startsWith('about:') || baseUrl.startsWith('blob:')) {
-                baseUrl = window.location.origin + window.location.pathname;
-            }
-            return role === 'admin' ? `${baseUrl}?mode=admin#admin` : `${baseUrl}?mode=teacher#teacher`;
-        }
-
-        function checkUrlModeParam() {
-            const params = new URLSearchParams(window.location.search);
-            const mode = params.get('mode') || params.get('view');
-            const hash = window.location.hash.replace('#', '');
-            if (mode === 'admin' || hash === 'admin') {
-                switchPortal('admin');
-            } else {
-                switchPortal('teacher');
-            }
-        }
-
-        window.switchPortal = function(portal) {
-            currentPortal = portal;
-            const teacherView = document.getElementById('teacher-portal-view');
-            const adminView = document.getElementById('admin-portal-view');
-            const btnTeacher = document.getElementById('portal-btn-teacher');
-            const btnAdmin = document.getElementById('portal-btn-admin');
-
-            if (portal === 'teacher') {
-                teacherView.classList.remove('hidden');
-                adminView.classList.add('hidden');
-                btnTeacher.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 cursor-pointer bg-white text-moe-900 shadow-md';
-                btnAdmin.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 cursor-pointer text-white hover:bg-white/10';
-            } else {
-                teacherView.classList.add('hidden');
-                adminView.classList.remove('hidden');
-                btnAdmin.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 cursor-pointer bg-white text-moe-900 shadow-md';
-                btnTeacher.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2 cursor-pointer text-white hover:bg-white/10';
-                updateAdminLockState();
-            }
-            renderAll();
-        };
-
-        window.copyRoleLink = function(role) {
-            const shareUrl = getShareUrl(role);
-            const tempInput = document.createElement('input');
-            tempInput.value = shareUrl;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempInput);
-
-            if (role === 'admin') {
-                showToast('تم نسخ رابط بوابة المشرف المباشر للحافظة!', 'success');
-            } else {
-                showToast('تم نسخ رابط حجز المعلمين العام (يعمل مباشرة دون تسجيل دخول)!', 'success');
-            }
-        };
-
-        window.openQrModal = function() {
-            const container = document.getElementById('qrcode-canvas-box');
-            container.innerHTML = '';
-            const teacherUrl = getShareUrl('teacher');
-            if (typeof QRCode !== 'undefined') {
-                new QRCode(container, {
-                    text: teacherUrl,
-                    width: 190,
-                    height: 190,
-                    colorDark: '#042f2e',
-                    colorLight: '#ffffff',
-                    correctLevel: QRCode.CorrectLevel.M
-                });
-            }
-            document.getElementById('qr-modal').classList.remove('hidden');
-        };
-
-        window.verifyAdminLogin = function(event) {
-            event.preventDefault();
-            const entered = document.getElementById('admin-pin-input').value.trim();
-            const errEl = document.getElementById('admin-login-error');
-
-            if (entered === adminPin) {
-                isAdminAuthenticated = true;
-                errEl.classList.add('hidden');
-                document.getElementById('admin-pin-input').value = '';
-                updateAdminLockState();
-                renderAll();
-                showToast('مرحباً بك أستاذ جعفر غزوي في لوحة المشرف.', 'success');
-            } else {
-                errEl.classList.remove('hidden');
-            }
-        };
-
-        window.logoutAdmin = function() {
-            isAdminAuthenticated = false;
-            updateAdminLockState();
-            showToast('تم قفل بوابة المشرف.', 'info');
-        };
-
-        function updateAdminLockState() {
-            const lockScreen = document.getElementById('admin-lock-screen');
-            const dashContent = document.getElementById('admin-dashboard-content');
-            if (isAdminAuthenticated) {
-                lockScreen.classList.add('hidden');
-                dashContent.classList.remove('hidden');
-            } else {
-                lockScreen.classList.remove('hidden');
-                dashContent.classList.add('hidden');
-            }
-        }
-
-        window.switchTeacherSubView = function(view) {
-            teacherSubView = view;
-            const weeklySec = document.getElementById('teacher-weekly-section');
-            const matrixSec = document.getElementById('teacher-matrix-section');
-            const btnW = document.getElementById('t-view-weekly-btn');
-            const btnM = document.getElementById('t-view-matrix-btn');
-
-            if (view === 'weekly') {
-                weeklySec.classList.remove('hidden');
-                matrixSec.classList.add('hidden');
-                btnW.className = 'px-3 py-2 rounded-lg text-xs sm:text-sm font-extrabold transition bg-white text-moe-800 shadow-xs flex items-center justify-center gap-1.5 cursor-pointer';
-                btnM.className = 'px-3 py-2 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 cursor-pointer';
-            } else {
-                weeklySec.classList.add('hidden');
-                matrixSec.classList.remove('hidden');
-                btnM.className = 'px-3 py-2 rounded-lg text-xs sm:text-sm font-extrabold transition bg-white text-moe-800 shadow-xs flex items-center justify-center gap-1.5 cursor-pointer';
-                btnW.className = 'px-3 py-2 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 cursor-pointer';
-            }
-            renderAll();
-        };
-
-        window.switchAdminSubTab = function(tab) {
-            const sections = ['approvals', 'reports', 'settings'];
-            sections.forEach(s => {
-                const secEl = document.getElementById(`admin-section-${s}`);
-                const btnEl = document.getElementById(`admin-tab-${s}`);
-                if (s === tab) {
-                    secEl.classList.remove('hidden');
-                    btnEl.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-extrabold transition bg-white text-moe-800 shadow-xs flex items-center gap-1.5 cursor-pointer';
-                } else {
-                    secEl.classList.add('hidden');
-                    btnEl.className = 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900 flex items-center gap-1.5 cursor-pointer';
-                }
-            });
-            if (tab === 'reports') {
-                renderReportsSection();
-            }
-        };
-
-        // ---------------------------------------------------------------------
-        // 6. منطق منع التعارض التلقائي ونموذج الحجز
-        // ---------------------------------------------------------------------
-        function getBookingByDateAndPeriod(isoDate, periodNum, ignoreId = '') {
-            return allBookings.find(b =>
-                b.date === isoDate &&
-                Number(b.period) === Number(periodNum) &&
-                b.id !== ignoreId
-            );
-        }
-
-        window.openBookingModal = function(isoDate = null, periodNum = null, directAdmin = false, preselectedClass = '') {
-            document.getElementById('booking-form').reset();
-            document.getElementById('edit-booking-id').value = '';
-            document.getElementById('direct-admin-approval').value = directAdmin ? 'true' : 'false';
-
-            const titleEl = document.getElementById('booking-modal-title');
-            const submitBtn = document.getElementById('booking-submit-btn');
-
-            if (directAdmin) {
-                titleEl.textContent = 'إضافة حجز معتمد مباشرة (المشرف)';
-                submitBtn.innerHTML = '<i class="fa-solid fa-check-double"></i><span>حفظ واعتماد الحجز فوراً</span>';
-                submitBtn.className = 'px-5 py-2.5 rounded-xl bg-moe-700 hover:bg-moe-800 text-white font-extrabold text-xs sm:text-sm shadow-md transition flex items-center gap-2 cursor-pointer';
-            } else {
-                titleEl.textContent = 'حجز موعد بمركز مصادر التعلم';
-                submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i><span>إرسال طلب الحجز</span>';
-                submitBtn.className = 'px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow-md transition flex items-center gap-2 cursor-pointer';
-            }
-
-            populateBookingDateDropdown();
-            if (isoDate) document.getElementById('booking-date-select').value = isoDate;
-            if (periodNum) document.getElementById('booking-period-select').value = String(periodNum);
-            if (preselectedClass) document.getElementById('class-select').value = preselectedClass;
-
-            checkSlotConflictLive();
-            document.getElementById('booking-modal').classList.remove('hidden');
-        };
-
-        window.openEditBookingModal = function(bookingId) {
-            const booking = allBookings.find(b => b.id === bookingId);
-            if (!booking) return;
-
-            closeModal('details-modal');
-            document.getElementById('edit-booking-id').value = booking.id;
-            document.getElementById('direct-admin-approval').value = booking.status === 'approved' ? 'true' : 'false';
-            document.getElementById('booking-modal-title').textContent = 'تعديل بيانات الحجز';
-
-            const submitBtn = document.getElementById('booking-submit-btn');
-            submitBtn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i><span>حفظ التعديلات</span>';
-
-            populateBookingDateDropdown(booking.date);
-            document.getElementById('teacher-name-input').value = booking.teacherName;
-            document.getElementById('class-select').value = booking.className;
-            document.getElementById('booking-date-select').value = booking.date;
-            document.getElementById('booking-period-select').value = String(booking.period);
-            document.getElementById('booking-reason-input').value = booking.reason;
-
-            checkSlotConflictLive();
-            document.getElementById('booking-modal').classList.remove('hidden');
-        };
-
-        window.fillQuickReason = function(text) {
-            document.getElementById('booking-reason-input').value = text;
-        };
-
-        window.checkSlotConflictLive = function() {
-            const selectedDate = document.getElementById('booking-date-select').value;
-            const selectedPeriod = Number(document.getElementById('booking-period-select').value);
-            const editId = document.getElementById('edit-booking-id').value;
-
-            const warningBox = document.getElementById('conflict-warning-box');
-            const warningText = document.getElementById('conflict-warning-text');
-            const altContainer = document.getElementById('alternative-slots-container');
-            const submitBtn = document.getElementById('booking-submit-btn');
-
-            const existing = getBookingByDateAndPeriod(selectedDate, selectedPeriod, editId);
-
-            if (existing) {
-                const statusLabel = existing.status === 'approved' ? 'محجوز ومعتمد (أحمر)' : 'بانتظار الاعتماد (برتقالي)';
-                warningText.textContent = `تنبيه تعارض تلقائي: هذه الحصة ${statusLabel} لصالح (${existing.teacherName} - فصل ${existing.className}).`;
-
-                // البحث عن الحصص البديلة المتاحة في نفس اليوم
-                const freePeriods = PERIODS.filter(p => !getBookingByDateAndPeriod(selectedDate, p, editId));
-                if (freePeriods.length > 0) {
-                    altContainer.innerHTML = `
-                        <p class="text-[11px] font-bold text-slate-700 mb-1.5">الحصص المتاحة البديلة في نفس اليوم (اضغط للاختيار):</p>
-                        <div class="flex flex-wrap gap-1.5">
-                            ${freePeriods.map(p => `
-                                <button type="button" onclick="selectAlternativePeriod(${p})"
-                                    class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition cursor-pointer">
-                                    الحصة ${p}
-                                </button>
-                            `).join('')}
-                        </div>
-                    `;
-                } else {
-                    altContainer.innerHTML = `<p class="text-[11px] font-bold text-rose-700">جميع حصص هذا اليوم مشغولة بالكامل، يرجى اختيار يوم آخر.</p>`;
-                }
-
-                warningBox.classList.remove('hidden');
-                submitBtn.disabled = true;
-                submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
-            } else {
-                warningBox.classList.add('hidden');
-                submitBtn.disabled = false;
-                submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-            }
-        };
-
-        window.selectAlternativePeriod = function(periodNum) {
-            document.getElementById('booking-period-select').value = String(periodNum);
-            checkSlotConflictLive();
-        };
-
-        window.handleBookingSubmit = async function(event) {
-            event.preventDefault();
-            const editId = document.getElementById('edit-booking-id').value;
-            const teacherName = document.getElementById('teacher-name-input').value.trim();
-            const className = document.getElementById('class-select').value;
-            const dateVal = document.getElementById('booking-date-select').value;
-            const periodVal = Number(document.getElementById('booking-period-select').value);
-            const reasonVal = document.getElementById('booking-reason-input').value.trim();
-            const isDirectAdmin = document.getElementById('direct-admin-approval').value === 'true';
-
-            // تحقق نهائي صارم لمنع التعارض
-            const conflict = getBookingByDateAndPeriod(dateVal, periodVal, editId);
-            if (conflict) {
-                checkSlotConflictLive();
-                showToast('عذراً، تم حجز هذه الحصة للتو! يرجى اختيار حصة بديلة.', 'error');
-                return;
-            }
-
-            const dayObj = currentWeekDays.find(d => d.isoDate === dateVal);
-            const dayName = dayObj ? dayObj.dayName : new Intl.DateTimeFormat('ar-SA', { weekday: 'long' }).format(new Date(dateVal));
-
-            const payload = {
-                date: dateVal,
-                dayName: dayName,
-                period: periodVal,
-                teacherName: teacherName,
-                className: className,
-                reason: reasonVal,
-                status: isDirectAdmin ? 'approved' : 'pending',
-                updatedAt: new Date().toISOString()
-            };
-
-            await saveBookingRecord(payload, editId);
-            closeModal('booking-modal');
-
-            if (editId) {
-                showToast('تم حفظ تعديلات الحجز بنجاح.', 'success');
-            } else if (isDirectAdmin) {
-                showToast('تم تسجيل واعتماد الحجز باللون الأحمر بنجاح.', 'success');
-            } else {
-                showToast('تم إرسال طلب الحجز بنجاح (الحالة: برتقالي بانتظار اعتماد أ. جعفر غزوي).', 'success');
-            }
-        };
-
-        // ---------------------------------------------------------------------
-        // 7. عرض التفاصيل (Details Modal)
-        // ---------------------------------------------------------------------
-        window.openDetailsModal = function(bookingId) {
-            const b = allBookings.find(item => item.id === bookingId);
-            if (!b) return;
-
-            const isApproved = b.status === 'approved';
-            const header = document.getElementById('details-modal-header');
-            header.className = `px-6 py-4 text-white flex items-center justify-between ${isApproved ? 'bg-rose-600' : 'bg-amber-500'}`;
-
-            const body = document.getElementById('details-modal-body');
-            body.innerHTML = `
-                <div class="flex items-center justify-between bg-slate-50 p-3 rounded-xl border border-slate-200">
-                    <span class="text-xs font-bold text-slate-500">حالة الحجز الحالية</span>
-                    <span class="px-3 py-1 rounded-full text-xs font-black ${isApproved ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-900'}">
-                        ${isApproved ? 'محجوز ومعتمد (أحمر)' : 'بانتظار الاعتماد (برتقالي)'}
-                    </span>
-                </div>
-
-                <div class="space-y-2.5 text-xs sm:text-sm">
-                    <div class="flex justify-between py-1.5 border-b border-slate-100">
-                        <span class="text-slate-500 font-bold">اسم المعلم:</span>
-                        <span class="font-black text-slate-900">${b.teacherName}</span>
-                    </div>
-                    <div class="flex justify-between py-1.5 border-b border-slate-100">
-                        <span class="text-slate-500 font-bold">الصف والفصل:</span>
-                        <span class="font-black text-moe-800">${b.className}</span>
-                    </div>
-                    <div class="flex justify-between py-1.5 border-b border-slate-100">
-                        <span class="text-slate-500 font-bold">اليوم والتاريخ:</span>
-                        <span class="font-extrabold text-slate-800">${b.dayName} (${b.date})</span>
-                    </div>
-                    <div class="flex justify-between py-1.5 border-b border-slate-100">
-                        <span class="text-slate-500 font-bold">الحصة الدراسية:</span>
-                        <span class="font-extrabold text-slate-800">${PERIOD_NAMES[b.period]} (${b.period})</span>
-                    </div>
-                    <div class="pt-1">
-                        <span class="text-slate-500 font-bold block mb-1">سبب الحجز / الوسائل:</span>
-                        <p class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-slate-800 font-semibold">${b.reason}</p>
-                    </div>
-                </div>
-
-                ${isAdminAuthenticated ? `
-                    <div class="pt-3 border-t border-slate-200 flex flex-wrap items-center gap-2">
-                        ${!isApproved ? `
-                            <button onclick="approveBooking('${b.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
-                                <i class="fa-solid fa-check"></i>
-                                <span>اعتماد الحجز</span>
-                            </button>
-                        ` : ''}
-                        <button onclick="openEditBookingModal('${b.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-moe-700 hover:bg-moe-800 text-white font-extrabold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
-                            <i class="fa-solid fa-pen-to-square"></i>
-                            <span>تعديل</span>
-                        </button>
-                        <button onclick="deleteBooking('${b.id}')" class="py-2.5 px-3 rounded-xl bg-rose-100 hover:bg-rose-600 text-rose-700 hover:text-white font-extrabold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
-                            <i class="fa-solid fa-trash"></i>
-                            <span>حذف</span>
-                        </button>
-                    </div>
-                ` : `
-                    <div class="pt-2 text-center">
-                        <button onclick="closeModal('details-modal')" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer">
-                            إغلاق
-                        </button>
-                    </div>
-                `}
-            `;
-
-            document.getElementById('details-modal').classList.remove('hidden');
-        };
-
-        // ---------------------------------------------------------------------
-        // 8. بناء الجداول والرسوم البيانية والتقارير
-        // ---------------------------------------------------------------------
-        window.renderAll = function() {
-            updateBadgesAndKpis();
-            renderTeacherWeeklyTable();
-            renderMatrixDaysBar();
-            renderTeacherMatrixTable();
-
-            if (isAdminAuthenticated) {
-                renderPendingRequestsList();
-                renderAdminWeeklyTable();
-                renderReportsSection();
-            }
-        };
-
-        function updateBadgesAndKpis() {
-            const weekDates = currentWeekDays.map(d => d.isoDate);
-            const weekBookings = allBookings.filter(b => weekDates.includes(b.date));
-
-            const approvedCount = weekBookings.filter(b => b.status === 'approved').length;
-            const pendingCount = weekBookings.filter(b => b.status === 'pending').length;
-            const availableCount = Math.max(0, 35 - weekBookings.length);
-            const occupancyRate = Math.round((approvedCount / 35) * 100);
-
-            const allPendingCount = allBookings.filter(b => b.status === 'pending').length;
-
-            const headerBadge = document.getElementById('header-pending-badge');
-            const tabBadge = document.getElementById('tab-pending-count');
-            if (headerBadge) {
-                if (allPendingCount > 0) {
-                    headerBadge.textContent = allPendingCount;
-                    headerBadge.classList.remove('hidden');
-                } else {
-                    headerBadge.classList.add('hidden');
-                }
-            }
-            if (tabBadge) tabBadge.textContent = allPendingCount;
-
-            const summaryPill = document.getElementById('teacher-week-summary-pill');
-            if (summaryPill) {
-                summaryPill.textContent = `متاح: ${availableCount} حصة | بانتظار الاعتماد: ${pendingCount} | محجوز: ${approvedCount}`;
-            }
-
-            document.getElementById('kpi-approved-count').textContent = approvedCount;
-            document.getElementById('kpi-occupancy-rate').textContent = `نسبة الإشغال المؤكدة: ${occupancyRate}%`;
-            document.getElementById('kpi-pending-count').textContent = pendingCount;
-            document.getElementById('kpi-available-count').textContent = availableCount;
-        }
-
-        // الجدول الأسبوعي للمعلمين
-        function renderTeacherWeeklyTable() {
-            const thead = document.getElementById('teacher-weekly-thead');
-            const tbody = document.getElementById('teacher-weekly-tbody');
-            const classFilter = document.getElementById('teacher-class-filter').value;
-
-            thead.innerHTML = `
-                <th class="p-3.5 font-extrabold w-40 border-l border-slate-200 bg-slate-100">الحصة الدراسية</th>
-                ${currentWeekDays.map(d => `
-                    <th class="p-3 font-extrabold text-center border-l border-slate-200 ${d.isToday ? 'bg-moe-100/80 text-moe-950' : ''}">
-                        <div class="flex flex-col items-center">
-                            <span class="text-sm font-black">${d.dayName} ${d.isToday ? '<span class="text-[10px] bg-moe-700 text-white px-1.5 py-0.2 rounded-full mr-1">اليوم</span>' : ''}</span>
-                            <span class="text-[11px] font-semibold text-slate-500 mt-0.5">${d.hijriShort} • ${d.gregShort}</span>
-                        </div>
-                    </th>
-                `).join('')}
-            `;
-
-            tbody.innerHTML = '';
-            PERIODS.forEach(period => {
-                const tr = document.createElement('tr');
-                tr.className = 'hover:bg-slate-50/60 transition';
-
-                const tdPeriod = document.createElement('td');
-                tdPeriod.className = 'p-3 font-extrabold text-slate-800 bg-slate-50/90 border-l border-slate-200';
-                tdPeriod.innerHTML = `
-                    <div class="flex items-center justify-between">
-                        <span>${PERIOD_NAMES[period]}</span>
-                        <span class="w-6 h-6 rounded-lg bg-moe-100 text-moe-900 flex items-center justify-center text-xs font-black">${period}</span>
-                    </div>
-                `;
-                tr.appendChild(tdPeriod);
-
-                currentWeekDays.forEach(dayObj => {
-                    const td = document.createElement('td');
-                    td.className = `p-2 border-l border-slate-200 align-middle ${dayObj.isToday ? 'bg-moe-50/25' : ''}`;
-
-                    const booking = getBookingByDateAndPeriod(dayObj.isoDate, period);
-
-                    if (!booking) {
-                        const presetCls = classFilter !== 'ALL' ? classFilter : '';
-                        td.innerHTML = `
-                            <button onclick="openBookingModal('${dayObj.isoDate}', ${period}, false, '${presetCls}')"
-                                class="slot-card w-full py-3 px-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-800 hover:text-white border border-emerald-200 hover:border-emerald-600 font-extrabold text-xs flex flex-col items-center justify-center gap-1 cursor-pointer shadow-2xs">
-                                <span class="flex items-center gap-1"><i class="fa-solid fa-circle-plus"></i> متاح</span>
-                                <span class="text-[10px] opacity-80 font-semibold">اضغط للحجز</span>
-                            </button>
-                        `;
-                    } else {
-                        const isPending = booking.status === 'pending';
-                        const dimmed = (classFilter !== 'ALL' && booking.className !== classFilter) ? 'opacity-45' : '';
-                        td.innerHTML = `
-                            <button onclick="openDetailsModal('${booking.id}')"
-                                class="slot-card ${dimmed} w-full py-2.5 px-2.5 rounded-xl ${isPending ? 'bg-amber-500 hover:bg-amber-600 text-white' : 'bg-rose-600 hover:bg-rose-700 text-white'} font-bold text-xs flex flex-col items-center justify-center gap-0.5 cursor-pointer shadow-xs">
-                                <span class="text-[10px] bg-black/20 px-2 py-0.2 rounded-full font-extrabold">
-                                    ${isPending ? 'بانتظار الاعتماد' : 'محجوز ومعتمد'}
-                                </span>
-                                <span class="font-black truncate max-w-[140px] mt-0.5">${booking.teacherName}</span>
-                                <span class="text-[11px] bg-white/20 px-2 rounded font-bold">${booking.className}</span>
-                            </button>
-                        `;
-                    }
-                    tr.appendChild(td);
-                });
-
-                tbody.appendChild(tr);
-            });
-        }
-
-        // شريط أيام مصفوفة الفصول الـ 15
-        function renderMatrixDaysBar() {
-            const bar = document.getElementById('matrix-days-bar');
-            if (!bar) return;
-            bar.innerHTML = currentWeekDays.map(d => {
-                const active = d.isoDate === selectedMatrixDateStr;
-                return `
-                    <button onclick="selectMatrixDay('${d.isoDate}')"
-                        class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition whitespace-nowrap cursor-pointer ${active ? 'bg-moe-700 text-white shadow-xs' : 'text-slate-700 hover:bg-white/70'}">
-                        ${d.dayName} (${d.gregShort})
-                    </button>
-                `;
-            }).join('');
-        }
-
-        window.selectMatrixDay = function(isoDate) {
-            selectedMatrixDateStr = isoDate;
-            renderMatrixDaysBar();
-            renderTeacherMatrixTable();
-        };
-
-        // مصفوفة الفصول الـ 15 × الحصص السبع (مرتبة بدقة: رابع، خامس، سادس: أ - هـ)
-        function renderTeacherMatrixTable() {
-            const tbody = document.getElementById('teacher-matrix-tbody');
-            const classFilter = document.getElementById('teacher-class-filter').value;
-            tbody.innerHTML = '';
-
-            let globalIndex = 0;
-
-            GRADE_GROUPS.forEach(group => {
-                const groupClasses = classFilter === 'ALL'
-                    ? group.classes
-                    : group.classes.filter(c => c === classFilter);
-
-                if (groupClasses.length === 0) return;
-
-                const groupHeaderTr = document.createElement('tr');
-                groupHeaderTr.innerHTML = `
-                    <td colspan="8" class="px-4 py-2 font-black text-xs border-y border-slate-200 ${group.badgeColor}">
-                        <i class="fa-solid fa-graduation-cap ml-1.5"></i>
-                        ${group.grade} (5 فصول: أ - ب - ج - د - هـ)
-                    </td>
-                `;
-                tbody.appendChild(groupHeaderTr);
-
-                groupClasses.forEach(clsName => {
-                    globalIndex++;
-                    const tr = document.createElement('tr');
-                    tr.className = `hover:bg-slate-100/70 transition ${group.rowTint}`;
-
-                    const tdClass = document.createElement('td');
-                    tdClass.className = 'p-3 font-extrabold text-slate-900 bg-white border-l border-slate-200 sticky right-0 z-10';
-                    tdClass.innerHTML = `
-                        <div class="flex items-center justify-between">
-                            <span>${clsName}</span>
-                            <span class="text-[10px] bg-slate-100 border border-slate-200 text-slate-600 px-1.5 py-0.5 rounded font-bold">${globalIndex}</span>
-                        </div>
-                    `;
-                    tr.appendChild(tdClass);
-
-                    PERIODS.forEach(period => {
-                        const td = document.createElement('td');
-                        td.className = 'p-1.5 border-l border-slate-200 text-center';
-
-                        const booking = getBookingByDateAndPeriod(selectedMatrixDateStr, period);
-
-                        if (!booking) {
-                            td.innerHTML = `
-                                <button onclick="openBookingModal('${selectedMatrixDateStr}', ${period}, false, '${clsName}')"
-                                    class="w-full py-2 px-1 rounded-lg bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 font-extrabold text-xs transition cursor-pointer">
-                                    متاح
-                                </button>
-                            `;
-                        } else if (booking.className === clsName) {
-                            const isPending = booking.status === 'pending';
-                            td.innerHTML = `
-                                <button onclick="openDetailsModal('${booking.id}')"
-                                    class="w-full py-2 px-1 rounded-lg ${isPending ? 'bg-amber-500' : 'bg-rose-600'} text-white font-extrabold text-xs cursor-pointer">
-                                    ${isPending ? 'بانتظار الاعتماد' : 'محجوز للفصل'}
-                                </button>
-                            `;
-                        } else {
-                            td.innerHTML = `
-                                <button onclick="openDetailsModal('${booking.id}')"
-                                    class="w-full py-2 px-1 rounded-lg bg-slate-100 text-slate-500 border border-slate-200 font-semibold text-[11px] cursor-pointer">
-                                    مشغول (${booking.className})
-                                </button>
-                            `;
-                        }
-
-                        tr.appendChild(td);
-                    });
-
-                    tbody.appendChild(tr);
-                });
-            });
-        }
-
-        // قائمة الطلبات المعلقة في بوابة المشرف
-        function renderPendingRequestsList() {
-            const container = document.getElementById('pending-requests-container');
-            const pendingList = allBookings.filter(b => b.status === 'pending');
-
-            if (pendingList.length === 0) {
-                container.innerHTML = `
-                    <div class="text-center py-8 text-slate-500 space-y-2">
-                        <i class="fa-solid fa-circle-check text-3xl text-emerald-500"></i>
-                        <p class="text-sm font-extrabold text-slate-700">لا توجد طلبات معلقة بانتظار الاعتماد حالياً</p>
-                        <p class="text-xs">جميع الطلبات تمت معالجتها بنجاح.</p>
-                    </div>
-                `;
-                return;
-            }
-
-            container.innerHTML = `
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-                    ${pendingList.map(b => `
-                        <div class="bg-amber-50/60 border border-amber-300 rounded-2xl p-4 flex flex-col justify-between gap-3">
-                            <div class="space-y-1.5">
-                                <div class="flex items-center justify-between">
-                                    <span class="bg-amber-500 text-white text-[10px] font-black px-2.5 py-0.5 rounded-full">طلب معلق</span>
-                                    <span class="text-xs font-extrabold text-slate-600">${b.dayName} • ${b.date}</span>
-                                </div>
-                                <h4 class="text-sm font-black text-slate-900">${b.teacherName}</h4>
-                                <div class="flex items-center gap-2 text-xs font-bold text-moe-800">
-                                    <span class="bg-white px-2 py-0.5 rounded border border-slate-200">${b.className}</span>
-                                    <span class="bg-white px-2 py-0.5 rounded border border-slate-200">${PERIOD_NAMES[b.period]}</span>
-                                </div>
-                                <p class="text-xs text-slate-600 bg-white/80 p-2 rounded-lg border border-amber-200/70">${b.reason}</p>
-                            </div>
-
-                            <div class="flex items-center gap-2 pt-1">
-                                <button onclick="approveBooking('${b.id}')" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs transition flex items-center justify-center gap-1 cursor-pointer">
-                                    <i class="fa-solid fa-check"></i>
-                                    <span>اعتماد</span>
-                                </button>
-                                <button onclick="deleteBooking('${b.id}')" class="py-2 px-3 rounded-xl bg-rose-100 hover:bg-rose-600 text-rose-700 hover:text-white font-extrabold text-xs transition cursor-pointer" title="رفض وحذف الطلب">
-                                    <i class="fa-solid fa-xmark"></i>
-                                </button>
-                            </div>
-                        </div>
-                    `).join('')}
-                </div>
-            `;
-        }
-
-        // الجدول الأسبوعي للمشرف
-        function renderAdminWeeklyTable() {
-            const thead = document.getElementById('admin-weekly-thead');
-            const tbody = document.getElementById('admin-weekly-tbody');
-
-            thead.innerHTML = `
-                <th class="p-3 font-extrabold w-36 border-l border-slate-200">الحصة</th>
-                ${currentWeekDays.map(d => `
-                    <th class="p-3 font-extrabold text-center border-l border-slate-200 ${d.isToday ? 'bg-moe-100 text-moe-950' : ''}">
-                        <div>${d.dayName}</div>
-                        <div class="text-[11px] font-normal text-slate-500">${d.hijriShort} • ${d.gregShort}</div>
-                    </th>
-                `).join('')}
-            `;
-
-            tbody.innerHTML = '';
-            PERIODS.forEach(period => {
-                const tr = document.createElement('tr');
-                tr.innerHTML = `<td class="p-3 font-extrabold bg-slate-50 border-l border-slate-200">${PERIOD_NAMES[period]}</td>`;
-
-                currentWeekDays.forEach(d => {
-                    const td = document.createElement('td');
-                    td.className = 'p-2 border-l border-slate-200';
-                    const b = getBookingByDateAndPeriod(d.isoDate, period);
-
-                    if (!b) {
-                        td.innerHTML = `
-                            <button onclick="openBookingModal('${d.isoDate}', ${period}, true)"
-                                class="w-full py-2.5 px-2 rounded-xl bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 font-bold text-xs transition cursor-pointer">
-                                + متاح (حجز مباشر)
-                            </button>
-                        `;
-                    } else {
-                        const isPending = b.status === 'pending';
-                        td.innerHTML = `
-                            <div class="p-2 rounded-xl ${isPending ? 'bg-amber-50 border border-amber-300' : 'bg-rose-50 border border-rose-300'} space-y-1.5">
-                                <div class="flex items-center justify-between text-[10px] font-black">
-                                    <span class="${isPending ? 'text-amber-800' : 'text-rose-800'}">${isPending ? 'بانتظار الاعتماد' : 'محجوز ومعتمد'}</span>
-                                    <span class="bg-white px-1.5 rounded border border-slate-200">${b.className}</span>
-                                </div>
-                                <div class="text-xs font-black text-slate-900 truncate">${b.teacherName}</div>
-                                <div class="flex items-center gap-1 pt-1">
-                                    ${isPending ? `<button onclick="approveBooking('${b.id}')" class="flex-1 py-1 rounded bg-emerald-600 text-white text-[10px] font-extrabold cursor-pointer">اعتماد</button>` : ''}
-                                    <button onclick="openDetailsModal('${b.id}')" class="flex-1 py-1 rounded bg-slate-700 text-white text-[10px] font-bold cursor-pointer">تفاصيل</button>
-                                    <button onclick="deleteBooking('${b.id}')" class="px-2 py-1 rounded bg-rose-600 text-white text-[10px] font-bold cursor-pointer"><i class="fa-solid fa-trash"></i></button>
-                                </div>
-                            </div>
-                        `;
-                    }
-                    tr.appendChild(td);
-                });
-                tbody.appendChild(tr);
-            });
-        }
-
-        // قسم التقارير والإحصائيات والرسوم البيانية
-        function getFilteredReportBookings() {
-            const scope = document.getElementById('rep-filter-scope')?.value || 'WEEK';
-            const statusF = document.getElementById('rep-filter-status')?.value || 'ALL';
-            const classF = document.getElementById('rep-filter-class')?.value || 'ALL';
-            const teacherQ = (document.getElementById('rep-filter-teacher')?.value || '').trim().toLowerCase();
-
-            const weekDates = currentWeekDays.map(d => d.isoDate);
-
-            return allBookings.filter(b => {
-                if (scope === 'WEEK' && !weekDates.includes(b.date)) return false;
-                if (statusF !== 'ALL' && b.status !== statusF) return false;
-                if (classF !== 'ALL' && b.className !== classF) return false;
-                if (teacherQ && !b.teacherName.toLowerCase().includes(teacherQ)) return false;
-                return true;
-            });
-        }
-
-        window.renderReportsSection = function() {
-            const records = getFilteredReportBookings();
-            document.getElementById('report-records-count').textContent = `${records.length} سجل`;
-
-            // 1. جدول السجلات
-            const tbody = document.getElementById('reports-table-tbody');
-            if (records.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="8" class="p-6 text-center text-slate-500 font-bold">لا توجد سجلات مطابقة لخيارات التصفية المحددة.</td></tr>`;
-            } else {
-                tbody.innerHTML = records.map((b, idx) => `
-                    <tr class="hover:bg-slate-50">
-                        <td class="p-3 font-bold">${idx + 1}</td>
-                        <td class="p-3 font-bold">${b.dayName} (${b.date})</td>
-                        <td class="p-3 font-bold">${PERIOD_NAMES[b.period]}</td>
-                        <td class="p-3 font-black text-slate-900">${b.teacherName}</td>
-                        <td class="p-3 font-extrabold text-moe-800">${b.className}</td>
-                        <td class="p-3 text-slate-600">${b.reason}</td>
-                        <td class="p-3">
-                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${b.status === 'approved' ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800'}">
-                                ${b.status === 'approved' ? 'معتمد (محجوز)' : 'بانتظار الاعتماد'}
-                            </span>
-                        </td>
-                        <td class="p-3 no-print">
-                            <div class="flex items-center gap-1">
-                                ${b.status === 'pending' ? `<button onclick="approveBooking('${b.id}')" class="px-2 py-1 rounded bg-emerald-600 text-white text-[11px] font-bold cursor-pointer">اعتماد</button>` : ''}
-                                <button onclick="deleteBooking('${b.id}')" class="px-2 py-1 rounded bg-rose-100 text-rose-700 text-[11px] font-bold cursor-pointer">حذف</button>
-                            </div>
-                        </td>
-                    </tr>
-                `).join('');
-            }
-
-            // 2. أكثر المعلمين تفعيلاً
-            const teacherCounts = {};
-            records.forEach(b => {
-                teacherCounts[b.teacherName] = (teacherCounts[b.teacherName] || 0) + 1;
-            });
-            const sortedTeachers = Object.entries(teacherCounts).sort((a, b) => b[1] - a[1]);
-            const topList = document.getElementById('top-teachers-list');
-            if (sortedTeachers.length === 0) {
-                topList.innerHTML = `<p class="text-xs text-slate-400 text-center py-8">لا توجد بيانات كافية</p>`;
-            } else {
-                topList.innerHTML = sortedTeachers.map(([name, count], i) => `
-                    <div class="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
-                        <div class="flex items-center gap-2">
-                            <span class="w-6 h-6 rounded-full ${i === 0 ? 'bg-gold-500 text-slate-950' : 'bg-moe-100 text-moe-900'} text-xs font-black flex items-center justify-center">${i + 1}</span>
-                            <span class="text-xs font-extrabold text-slate-800">${name}</span>
-                        </div>
-                        <span class="text-xs font-black text-moe-700 bg-white px-2.5 py-0.5 rounded-lg border border-slate-200">${count} حصة</span>
-                    </div>
-                `).join('');
-            }
-
-            // 3. الرسوم البيانية Chart.js
-            if (typeof Chart !== 'undefined') {
-                const dayCounts = DAYS_AR.map(day => records.filter(b => b.dayName === day).length);
-                const ctxDays = document.getElementById('chart-days');
-                if (ctxDays) {
-                    if (daysChartInstance) daysChartInstance.destroy();
-                    daysChartInstance = new Chart(ctxDays, {
-                        type: 'bar',
-                        data: {
-                            labels: DAYS_AR,
-                            datasets: [{
-                                label: 'عدد الحجوزات',
-                                data: dayCounts,
-                                backgroundColor: '#0d9488',
-                                borderRadius: 8
-                            }]
-                        },
-                        options: {
-                            responsive: true,
-                            maintainAspectRatio: false,
-                            plugins: { legend: { display: false } },
-                            scales: { y: { beginAtZero: true, ticks: { stepSize: 1 } } }
-                        }
-                    });
-                }
-
-                const gradeCounts = [
-                    records.filter(b => b.className.startsWith('رابع')).length,
-                    records.filter(b => b.className.startsWith('خامس')).length,
-                    records.filter(b => b.className.startsWith('سادس')).length
-                ];
-                const ctxGrades = document.getElementById('chart-grades');
-                if (ctxGrades) {
-                    if (gradesChartInstance) gradesChartInstance.destroy();
-                    gradesChartInstance = new Chart(ctxGrades, {
-                        type: 'doughnut',
-                        data: {
-                            labels: ['الصف الرابع (أ-هـ)', 'الصف الخامس (أ-هـ)', 'الصف السادس (أ-هـ)'],
-                            datasets: [{
-                                data: gradeCounts,
-                                backgroundColor: ['#0284c7', '#10b981', '#f59e0b']
-                            }]
-                        },
-                        options: {
-                            responsive: true,
-                            maintainAspectRatio: false
-                        }
-                    });
-                }
-            }
-        };
-
-        // تصدير التقرير بصيغة CSV/Excel يدعم العربية
-        window.exportReportCSV = function() {
-            const records = getFilteredReportBookings();
-            if (records.length === 0) {
-                showToast('لا توجد بيانات لتصديرها حالياً.', 'info');
-                return;
-            }
-            const headers = ['م', 'اليوم', 'التاريخ', 'الحصة', 'اسم المعلم', 'الصف والفصل', 'سبب الحجز', 'الحالة'];
-            const rows = records.map((b, i) => [
-                i + 1,
-                b.dayName,
-                b.date,
-                PERIOD_NAMES[b.period],
-                `"${b.teacherName}"`,
-                `"${b.className}"`,
-                `"${b.reason.replace(/"/g, '""')}"`,
-                b.status === 'approved' ? 'معتمد (محجوز)' : 'بانتظار الاعتماد'
-            ]);
-
-            const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
-            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `تقرير_مصادر_التعلم_ابن_خلدون_${new Date().toISOString().slice(0, 10)}.csv`;
-            a.click();
-            URL.revokeObjectURL(url);
-            showToast('تم تصدير ملف التقرير بنجاح!', 'success');
-        };
-
-        // ---------------------------------------------------------------------
-        // 9. تعبئة القوائم المنسدلة والمودالات والإشعارات
-        // ---------------------------------------------------------------------
-        function populateClassDropdowns() {
-            const targets = ['teacher-class-filter', 'class-select', 'rep-filter-class'];
-            targets.forEach(id => {
-                const el = document.getElementById(id);
-                if (!el) return;
-
-                let counter = 0;
-                GRADE_GROUPS.forEach(group => {
-                    const optGroup = document.createElement('optgroup');
-                    optGroup.label = group.grade;
-
-                    group.classes.forEach(cls => {
-                        counter++;
-                        const opt = document.createElement('option');
-                        opt.value = cls;
-                        opt.textContent = id === 'class-select' ? `فصل (${cls})` : `${counter}. فصل (${cls})`;
-                        optGroup.appendChild(opt);
-                    });
-
-                    el.appendChild(optGroup);
-                });
-            });
-        }
-
-        function populateBookingDateDropdown(extraIsoDate = '') {
-            const sel = document.getElementById('booking-date-select');
-            if (!sel) return;
-            sel.innerHTML = '';
-
-            currentWeekDays.forEach(d => {
-                const opt = document.createElement('option');
-                opt.value = d.isoDate;
-                opt.textContent = `${d.dayName} (${d.hijriShort} / ${d.gregShort})`;
-                sel.appendChild(opt);
-            });
-
-            if (extraIsoDate && !currentWeekDays.some(d => d.isoDate === extraIsoDate)) {
-                const opt = document.createElement('option');
-                opt.value = extraIsoDate;
-                opt.textContent = extraIsoDate;
-                sel.appendChild(opt);
-            }
-        }
-
-        window.closeModal = function(modalId) {
-            document.getElementById(modalId).classList.add('hidden');
-        };
-
-        function openConfirmModal(title, message, onConfirmCallback) {
-            document.getElementById('confirm-modal-title').textContent = title;
-            document.getElementById('confirm-modal-msg').textContent = message;
-            const yesBtn = document.getElementById('confirm-modal-yes-btn');
-            yesBtn.onclick = () => {
-                closeModal('confirm-modal');
-                onConfirmCallback();
-            };
-            document.getElementById('confirm-modal').classList.remove('hidden');
-        }
-
-        function showToast(message, type = 'info') {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            const colors = {
-                success: 'bg-emerald-600 text-white border-emerald-500',
-                error: 'bg-rose-600 text-white border-rose-500',
-                info: 'bg-slate-800 text-white border-slate-700'
-            };
-            const icons = {
-                success: 'fa-circle-check',
-                error: 'fa-circle-exclamation',
-                info: 'fa-circle-info'
-            };
-            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl shadow-xl border text-xs font-extrabold animate-fade-in ${colors[type] || colors.info}`;
-            toast.innerHTML = `
-                <i class="fa-solid ${icons[type] || icons.info} text-base"></i>
-                <span>${message}</span>
-            `;
-            container.appendChild(toast);
-            setTimeout(() => {
-                toast.style.opacity = '0';
-                toast.style.transition = 'opacity 0.3s ease';
-                setTimeout(() => toast.remove(), 300);
-            }, 3500);
-        }
-
-        // مراقبة تغير الرابط في المتصفح
-        window.addEventListener('hashchange', checkUrlModeParam);
-
-        // نقطة الانطلاق عند تحميل الصفحة
-        window.addEventListener('DOMContentLoaded', async () => {
-            initLiveHeaderDates();
-            populateClassDropdowns();
-            refreshWeekContext();
-            checkUrlModeParam();
-            await initCloudSync();
+  </div>
+
+  <!-- Firebase SDK وربط قاعدة البيانات السحابية المركزية -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot, query, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCdPOswXFmp4ngUbdwu0H6ooPA_uaCQfT0",
+      authDomain: "jafar-2656c.firebaseapp.com",
+      projectId: "jafar-2656c",
+      storageBucket: "jafar-2656c.firebasestorage.app",
+      messagingSenderId: "306564987775",
+      appId: "1:306564987775:web:a730fecd08ac946e2a384a",
+      measurementId: "G-90ETX031F8"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const bookingsCol = collection(db, "ibn_khaldun_lrc_bookings");
+
+    // الفصول الـ 15 بالترتيب الدقيق
+    const CLASSES = [
+      "رابع / أ", "رابع / ب", "رابع / ج", "رابع / د", "رابع / هـ",
+      "خامس / أ", "خامس / ب", "خامس / ج", "خامس / د", "خامس / هـ",
+      "سادس / أ", "سادس / ب", "سادس / ج", "سادس / د", "سادس / هـ"
+    ];
+    const PERIODS = [1, 2, 3, 4, 5, 6, 7];
+
+    let currentBookings = {};
+    let selectedSlot = null;
+    let managedBookingId = null;
+    let isAdmin = sessionStorage.getItem("lrc_admin") === "true";
+    let unsubscribeSnapshot = null;
+
+    const dateInput = document.getElementById("bookingDate");
+    const todayStr = new Date().toISOString().split("T")[0];
+    dateInput.value = todayStr;
+
+    function updateAdminUI() {
+      const panel = document.getElementById("adminPanel");
+      const btnText = document.getElementById("adminBtnText");
+      if (isAdmin) {
+        panel.classList.remove("hidden");
+        btnText.textContent = "المشرف نشط";
+      } else {
+        panel.classList.add("hidden");
+        btnText.textContent = "لوحة المشرف";
+      }
+      renderTable();
+    }
+
+    function updateDateDisplay(dateStr) {
+      const dateObj = new Date(dateStr + "T00:00:00");
+      const hijri = new Intl.DateTimeFormat("ar-SA-u-ca-islamic", {
+        weekday: "long", year: "numeric", month: "long", day: "numeric"
+      }).format(dateObj);
+      const gregorian = new Intl.DateTimeFormat("ar-SA", {
+        year: "numeric", month: "2-digit", day: "2-digit"
+      }).format(dateObj);
+
+      const label = `${hijri} هـ  |  الموافق ${gregorian} م`;
+      document.getElementById("formattedDates").textContent = label;
+      document.getElementById("printDateInfo").textContent = `التاريخ: ${label}`;
+    }
+
+    function subscribeToDate(dateStr) {
+      if (unsubscribeSnapshot) unsubscribeSnapshot();
+      updateDateDisplay(dateStr);
+
+      const q = query(bookingsCol, where("date", "==", dateStr));
+      unsubscribeSnapshot = onSnapshot(q, (snapshot) => {
+        const statusEl = document.getElementById("cloudStatus");
+        statusEl.className = "bg-emerald-500/20 border border-emerald-300/40 text-emerald-100 text-xs px-2.5 py-0.5 rounded-full flex items-center gap-1.5";
+        statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> متصل بالسحابة المركزي`;
+
+        currentBookings = {};
+        snapshot.forEach((docSnap) => {
+          const data = docSnap.data();
+          currentBookings[`${data.className}_${data.period}`] = { id: docSnap.id, ...data };
         });
-    </script>
+        renderTable();
+      }, (error) => {
+        console.error("Firestore error:", error);
+        const statusEl = document.getElementById("cloudStatus");
+        statusEl.className = "bg-rose-500/30 border border-rose-300/40 text-rose-100 text-xs px-2.5 py-0.5 rounded-full flex items-center gap-1.5";
+        statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-400"></span> تعذر الاتصال بالسحابة`;
+      });
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("scheduleBody");
+      tbody.innerHTML = "";
+
+      CLASSES.forEach((cls) => {
+        const tr = document.createElement("tr");
+        tr.className = "hover:bg-slate-50/80 transition";
+
+        const classTd = document.createElement("td");
+        classTd.className = "py-3 px-3 font-extrabold text-emerald-950 bg-slate-100/90 border-l border-slate-200 sticky right-0 z-10";
+        classTd.textContent = cls;
+        tr.appendChild(classTd);
+
+        PERIODS.forEach((p) => {
+          const td = document.createElement("td");
+          td.className = "p-1.5 border-l border-slate-200 align-middle";
+
+          const key = `${cls}_${p}`;
+          const booking = currentBookings[key];
+
+          if (!booking) {
+            td.innerHTML = `
+              <button onclick="window.handleSlotClick('${cls}', ${p})"
+                class="w-full py-2.5 px-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-xs transition shadow-2xs">
+                متاح
+              </button>`;
+          } else if (booking.status === "pending") {
+            td.innerHTML = `
+              <button onclick="window.handleBookedClick('${key}')"
+                class="w-full py-2 px-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs transition text-center">
+                <div class="font-extrabold text-amber-700">⏳ انتظار</div>
+                <div class="font-bold truncate mt-0.5">${escapeHTML(booking.teacher)}</div>
+                <div class="text-[11px] text-amber-800 truncate">${escapeHTML(booking.subject)}</div>
+              </button>`;
+          } else {
+            td.innerHTML = `
+              <button onclick="window.handleBookedClick('${key}')"
+                class="w-full py-2 px-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-950 border border-rose-300 text-xs transition text-center">
+                <div class="font-extrabold text-rose-700">🔒 محجوز</div>
+                <div class="font-bold truncate mt-0.5">${escapeHTML(booking.teacher)}</div>
+                <div class="text-[11px] text-rose-800 truncate">${escapeHTML(booking.subject)}</div>
+              </button>`;
+          }
+          tr.appendChild(td);
+        });
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    function escapeHTML(str) {
+      return String(str || "").replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    window.handleSlotClick = (className, period) => {
+      selectedSlot = { className, period, date: dateInput.value };
+      document.getElementById("slotSummary").textContent = `الفصل: ${className}  |  الحصة: ${period}  |  التاريخ: ${dateInput.value}`;
+      document.getElementById("bookingForm").reset();
+      const modal = document.getElementById("bookingModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    };
+
+    window.closeBookingModal = () => {
+      const modal = document.getElementById("bookingModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    };
+
+    window.submitBooking = async (e) => {
+      e.preventDefault();
+      if (!selectedSlot) return;
+
+      const btn = document.getElementById("submitBookingBtn");
+      btn.disabled = true;
+      btn.textContent = "جاري الحفظ...";
+
+      const teacher = document.getElementById("teacherName").value.trim();
+      const subject = document.getElementById("subjectName").value.trim();
+      const topic = document.getElementById("lessonTopic").value.trim();
+
+      const docId = `${selectedSlot.date}_${selectedSlot.className.replace(/\s+/g, '')}_P${selectedSlot.period}`;
+
+      try {
+        await setDoc(doc(db, "ibn_khaldun_lrc_bookings", docId), {
+          date: selectedSlot.date,
+          className: selectedSlot.className,
+          period: selectedSlot.period,
+          teacher,
+          subject,
+          topic,
+          status: isAdmin ? "confirmed" : "pending",
+          createdAt: new Date().toISOString()
+        });
+        window.closeBookingModal();
+      } catch (err) {
+        alert("حدث خطأ أثناء حفظ الحجز السحابي. تأكد من الاتصال بالإنترنت.");
+        console.error(err);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "إرسال طلب الحجز";
+      }
+    };
+
+    window.handleBookedClick = (key) => {
+      const booking = currentBookings[key];
+      if (!booking) return;
+
+      if (!isAdmin) {
+        alert(`بيانات الحجز:\nالفصل: ${booking.className} (الحصة ${booking.period})\nالمعلم: ${booking.teacher}\nالمادة: ${booking.subject}${booking.topic ? '\nالدرس: ' + booking.topic : ''}\nالحالة: ${booking.status === 'confirmed' ? 'محجوز ومؤكد' : 'قيد انتظار اعتماد أمين المصادر'}`);
+        return;
+      }
+
+      managedBookingId = booking.id;
+      document.getElementById("manageDetails").innerHTML = `
+        <p><strong>الفصل والحصة:</strong> ${escapeHTML(booking.className)} - الحصة ${booking.period}</p>
+        <p><strong>المعلم:</strong> ${escapeHTML(booking.teacher)}</p>
+        <p><strong>المادة:</strong> ${escapeHTML(booking.subject)}</p>
+        ${booking.topic ? `<p><strong>ملاحظات الدرس:</strong> ${escapeHTML(booking.topic)}</p>` : ""}
+        <p><strong>الحالة الحالية:</strong> ${booking.status === "confirmed" ? "محجوز ومؤكد" : "قيد الانتظار"}</p>
+      `;
+      const modal = document.getElementById("manageModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    };
+
+    window.closeManageModal = () => {
+      const modal = document.getElementById("manageModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    };
+
+    window.updateBookingStatus = async (newStatus) => {
+      if (!managedBookingId) return;
+      try {
+        await updateDoc(doc(db, "ibn_khaldun_lrc_bookings", managedBookingId), { status: newStatus });
+        window.closeManageModal();
+      } catch (err) {
+        alert("تعذر تحديث الحالة.");
+      }
+    };
+
+    window.deleteBooking = async () => {
+      if (!managedBookingId) return;
+      if (!confirm("هل أنت متأكد من إلغاء هذا الحجز وإعادة الحصة متاحة؟")) return;
+      try {
+        await deleteDoc(doc(db, "ibn_khaldun_lrc_bookings", managedBookingId));
+        window.closeManageModal();
+      } catch (err) {
+        alert("تعذر حذف الحجز.");
+      }
+    };
+
+    window.openAdminModal = () => {
+      if (isAdmin) return;
+      const modal = document.getElementById("adminLoginModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    };
+
+    window.closeAdminModal = () => {
+      const modal = document.getElementById("adminLoginModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    };
+
+    window.verifyAdmin = (e) => {
+      e.preventDefault();
+      const pass = document.getElementById("adminPasswordInput").value;
+      if (pass === "1234") {
+        isAdmin = true;
+        sessionStorage.setItem("lrc_admin", "true");
+        document.getElementById("adminPasswordInput").value = "";
+        window.closeAdminModal();
+        updateAdminUI();
+      } else {
+        alert("كلمة المرور غير صحيحة.");
+      }
+    };
+
+    window.logoutAdmin = () => {
+      isAdmin = false;
+      sessionStorage.removeItem("lrc_admin");
+      updateAdminUI();
+    };
+
+    window.exportToExcel = () => {
+      let csv = "\uFEFFالتاريخ,الفصل,الحصة,اسم المعلم,المادة,موضوع الدرس,الحالة\n";
+      CLASSES.forEach((cls) => {
+        PERIODS.forEach((p) => {
+          const b = currentBookings[`${cls}_${p}`];
+          if (b) {
+            const st = b.status === "confirmed" ? "محجوز ومؤكد" : "قيد الانتظار";
+            csv += `"${b.date}","${b.className}","${b.period}","${b.teacher}","${b.subject}","${b.topic || ''}","${st}"\n`;
+          }
+        });
+      });
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `حجوزات_مصادر_التعلم_${dateInput.value}.csv`;
+      link.click();
+    };
+
+    dateInput.addEventListener("change", (e) => {
+      if (e.target.value) subscribeToDate(e.target.value);
+    });
+
+    updateAdminUI();
+    subscribeToDate(todayStr);
+  </script>
 </body>
 </html>
