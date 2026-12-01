@@ -184,7 +184,7 @@
                                 وزارة التعليم • مدرسة ابن خلدون الابتدائية
                             </span>
                             <span class="bg-white/10 text-teal-100 text-[11px] font-semibold px-2.5 py-0.5 rounded-full">
-                                15 فصلاً (رابع • خامس • سادس)
+                                15 فصلاً + الاجتماعات
                             </span>
                         </div>
                         <h1 class="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight text-white">
@@ -290,7 +290,7 @@
                         <span>حجز موعد جديد</span>
                     </button>
 
-                    <!-- تبديل العرض الأسبوعي / مصفوفة الفصول الـ 15 -->
+                    <!-- تبديل العرض الأسبوعي / مصفوفة الفصول والاجتماعات -->
                     <div class="bg-slate-100 p-1 rounded-xl flex items-center border border-slate-200">
                         <button id="t-view-weekly-btn" onclick="switchTeacherSubView('weekly')" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-extrabold transition bg-white text-moe-800 shadow-xs flex items-center justify-center gap-1.5 cursor-pointer">
                             <i class="fa-solid fa-table-cells"></i>
@@ -298,13 +298,13 @@
                         </button>
                         <button id="t-view-matrix-btn" onclick="switchTeacherSubView('matrix')" class="px-3 py-2 rounded-lg text-xs sm:text-sm font-bold transition text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 cursor-pointer">
                             <i class="fa-solid fa-layer-group"></i>
-                            <span>مصفوفة الفصول (15)</span>
+                            <span>مصفوفة الفصول والاجتماعات</span>
                         </button>
                     </div>
 
-                    <!-- تصفية حسب الفصل (رابع، خامس، سادس: أ - هـ) -->
+                    <!-- تصفية حسب الفصل أو الاجتماع -->
                     <select id="teacher-class-filter" onchange="renderAll()" class="bg-slate-50 border border-slate-300 text-slate-800 text-xs sm:text-sm font-bold rounded-xl px-3.5 py-2.5 focus:ring-2 focus:ring-moe-500 outline-none cursor-pointer">
-                        <option value="ALL">جميع الفصول (15 فصلاً)</option>
+                        <option value="ALL">جميع الفصول والاجتماعات</option>
                     </select>
                 </div>
             </div>
@@ -339,15 +339,15 @@
             </div>
         </section>
 
-        <!-- 2. مصفوفة الفصول الـ 15 × الحصص السبع (رابع، خامس، سادس: أ - هـ) -->
+        <!-- 2. مصفوفة الفصول والاجتماعات × الحصص السبع -->
         <section id="teacher-matrix-section" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden animate-fade-in">
             <div class="p-4 sm:p-5 border-b border-slate-200 bg-slate-50/80 flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
                     <h3 class="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
                         <i class="fa-solid fa-users-rectangle text-moe-700"></i>
-                        مصفوفة الفصول الـ 15 × الحصص السبع (رابع، خامس، سادس: أ - هـ)
+                        مصفوفة الفصول الـ 15 والاجتماعات × الحصص السبع
                     </h3>
-                    <p class="text-xs text-slate-500 mt-0.5">اختر اليوم لاستعراض إتاحة كل فصل من الفصول الـ 15 وحجز الحصة مباشرة دون تعارض.</p>
+                    <p class="text-xs text-slate-500 mt-0.5">اختر اليوم لاستعراض إتاحة كل فصل أو اجتماع وحجز الحصة مباشرة دون تعارض.</p>
                 </div>
 
                 <!-- أزرار اختيار اليوم للمصفوفة -->
@@ -360,7 +360,7 @@
                 <table class="w-full text-right border-collapse min-w-[940px]">
                     <thead>
                         <tr class="bg-slate-100 text-slate-800 text-xs sm:text-sm border-b border-slate-200">
-                            <th class="p-3.5 font-extrabold w-48 border-l border-slate-200 sticky right-0 bg-slate-100 z-10">الصف والفصل (15)</th>
+                            <th class="p-3.5 font-extrabold w-48 border-l border-slate-200 sticky right-0 bg-slate-100 z-10">الصف / الاجتماع</th>
                             <th class="p-3 font-extrabold text-center border-l border-slate-200">الحصة 1</th>
                             <th class="p-3 font-extrabold text-center border-l border-slate-200">الحصة 2</th>
                             <th class="p-3 font-extrabold text-center border-l border-slate-200">الحصة 3</th>
@@ -611,15 +611,15 @@
                         </div>
 
                         <div>
-                            <label class="block text-xs font-bold text-slate-600 mb-1">تصفية حسب الفصل</label>
+                            <label class="block text-xs font-bold text-slate-600 mb-1">تصفية حسب الفصل / الاجتماع</label>
                             <select id="rep-filter-class" onchange="renderReportsSection()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold outline-none">
-                                <option value="ALL">جميع الفصول (15)</option>
+                                <option value="ALL">جميع الفصول والاجتماعات</option>
                             </select>
                         </div>
 
                         <div>
-                            <label class="block text-xs font-bold text-slate-600 mb-1">بحث باسم المعلم</label>
-                            <input type="text" id="rep-filter-teacher" oninput="renderReportsSection()" placeholder="اكتب اسم المعلم..."
+                            <label class="block text-xs font-bold text-slate-600 mb-1">بحث باسم المعلم / المسؤول</label>
+                            <input type="text" id="rep-filter-teacher" oninput="renderReportsSection()" placeholder="اكتب الاسم..."
                                 class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold outline-none">
                         </div>
                     </div>
@@ -640,7 +640,7 @@
                     <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
                         <h4 class="text-xs sm:text-sm font-black text-slate-800 mb-3 flex items-center gap-1.5">
                             <i class="fa-solid fa-graduation-cap text-amber-500"></i>
-                            توزيع الاستخدام حسب الصفوف (رابع / خامس / سادس)
+                            توزيع الاستخدام (الصفوف والاجتماعات)
                         </h4>
                         <div class="h-52">
                             <canvas id="chart-grades"></canvas>
@@ -650,7 +650,7 @@
                     <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
                         <h4 class="text-xs sm:text-sm font-black text-slate-800 mb-3 flex items-center gap-1.5">
                             <i class="fa-solid fa-trophy text-emerald-600"></i>
-                            أكثر المعلمين تفعيلاً للمركز
+                            أكثر المعلمين والجهات تفعيلاً للمركز
                         </h4>
                         <div id="top-teachers-list" class="space-y-2.5 max-h-52 overflow-y-auto pr-1">
                             <!-- يُبنى ديناميكياً -->
@@ -672,8 +672,8 @@
                                     <th class="p-3 font-extrabold">#</th>
                                     <th class="p-3 font-extrabold">اليوم والتاريخ</th>
                                     <th class="p-3 font-extrabold">الحصة</th>
-                                    <th class="p-3 font-extrabold">اسم المعلم</th>
-                                    <th class="p-3 font-extrabold">الصف والفصل</th>
+                                    <th class="p-3 font-extrabold">اسم المعلم / المسؤول</th>
+                                    <th class="p-3 font-extrabold">الصف / الاجتماع</th>
                                     <th class="p-3 font-extrabold">سبب الحجز / الوسائل</th>
                                     <th class="p-3 font-extrabold">الحالة</th>
                                     <th class="p-3 font-extrabold no-print">إجراءات</th>
@@ -751,20 +751,20 @@
                 <!-- اسم المعلم -->
                 <div>
                     <label for="teacher-name-input" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">
-                        اسم المعلم <span class="text-rose-500">*</span>
+                        اسم المعلم / المسؤول <span class="text-rose-500">*</span>
                     </label>
                     <input type="text" id="teacher-name-input" required placeholder="مثال: أ. محمد بن عبدالله العتيبي"
                         class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold focus:bg-white focus:ring-2 focus:ring-moe-500 outline-none">
                 </div>
 
-                <!-- الفصل الدراسي (الفصول الـ 15: رابع، خامس، سادس أ - هـ) -->
+                <!-- الفصل الدراسي أو الاجتماع -->
                 <div>
                     <label for="class-select" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">
-                        الصف والفصل الدراسي (15 فصلاً) <span class="text-rose-500">*</span>
+                        الصف الدراسي / نوع الاجتماع <span class="text-rose-500">*</span>
                     </label>
                     <select id="class-select" required
                         class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold text-slate-800 focus:bg-white focus:ring-2 focus:ring-moe-500 outline-none cursor-pointer">
-                        <option value="" disabled selected>اختر الفصل الدراسي...</option>
+                        <option value="" disabled selected>اختر الفصل الدراسي أو الاجتماع...</option>
                     </select>
                 </div>
 
@@ -812,14 +812,14 @@
                     <label for="booking-reason-input" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">
                         سبب الحجز / الوسائل التعليمية المطلوبة <span class="text-rose-500">*</span>
                     </label>
-                    <textarea id="booking-reason-input" rows="2" required placeholder="مثال: درس تطبيقي باستخدام السبورة الذكية، عرض مرئي، حصة مطالعة..."
+                    <textarea id="booking-reason-input" rows="2" required placeholder="مثال: درس تطبيقي باستخدام السبورة الذكية، عرض مرئي، اجتماع..."
                         class="w-full px-4 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold focus:bg-white focus:ring-2 focus:ring-moe-500 outline-none"></textarea>
                     <!-- اختصارات سريعة للأسباب الشائعة -->
                     <div class="flex flex-wrap gap-1.5 mt-2">
                         <button type="button" onclick="fillQuickReason('درس تطبيقي باستخدام السبورة التفاعلية')" class="text-[11px] bg-slate-100 hover:bg-moe-50 hover:text-moe-800 text-slate-600 px-2.5 py-1 rounded-lg font-bold transition cursor-pointer">+ السبورة التفاعلية</button>
                         <button type="button" onclick="fillQuickReason('عرض مرئي / فيديو تعليمي')" class="text-[11px] bg-slate-100 hover:bg-moe-50 hover:text-moe-800 text-slate-600 px-2.5 py-1 rounded-lg font-bold transition cursor-pointer">+ عرض مرئي</button>
                         <button type="button" onclick="fillQuickReason('حصة قراءة حرة ومطالعة في المكتبة')" class="text-[11px] bg-slate-100 hover:bg-moe-50 hover:text-moe-800 text-slate-600 px-2.5 py-1 rounded-lg font-bold transition cursor-pointer">+ قراءة ومطالعة</button>
-                        <button type="button" onclick="fillQuickReason('استخدام أجهزة الحاسب والبحث العلمي')" class="text-[11px] bg-slate-100 hover:bg-moe-50 hover:text-moe-800 text-slate-600 px-2.5 py-1 rounded-lg font-bold transition cursor-pointer">+ أجهزة الحاسب</button>
+                        <button type="button" onclick="fillQuickReason('اجتماع إداري / تربوي')" class="text-[11px] bg-slate-100 hover:bg-moe-50 hover:text-moe-800 text-slate-600 px-2.5 py-1 rounded-lg font-bold transition cursor-pointer">+ اجتماع</button>
                     </div>
                 </div>
 
@@ -932,7 +932,7 @@
         import { getFirestore, doc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // ---------------------------------------------------------------------
-        // 1. الثوابت وإعدادات الفصول الـ 15 (رابع، خامس، سادس: أ - هـ)
+        // 1. الثوابت وإعدادات الفصول الـ 15 والاجتماعات
         // ---------------------------------------------------------------------
         const DAYS_AR = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'];
         const PERIODS = [1, 2, 3, 4, 5, 6, 7];
@@ -952,6 +952,7 @@
                 shortGrade: 'الصف الرابع',
                 badgeColor: 'bg-sky-100 text-sky-900 border-sky-200',
                 rowTint: 'bg-sky-50/35',
+                isMeetingGroup: false,
                 classes: ['رابع / أ', 'رابع / ب', 'رابع / ج', 'رابع / د', 'رابع / هـ']
             },
             {
@@ -959,6 +960,7 @@
                 shortGrade: 'الصف الخامس',
                 badgeColor: 'bg-emerald-100 text-emerald-900 border-emerald-200',
                 rowTint: 'bg-emerald-50/35',
+                isMeetingGroup: false,
                 classes: ['خامس / أ', 'خامس / ب', 'خامس / ج', 'خامس / د', 'خامس / هـ']
             },
             {
@@ -966,7 +968,16 @@
                 shortGrade: 'الصف السادس',
                 badgeColor: 'bg-amber-100 text-amber-900 border-amber-200',
                 rowTint: 'bg-amber-50/35',
+                isMeetingGroup: false,
                 classes: ['سادس / أ', 'سادس / ب', 'سادس / ج', 'سادس / د', 'سادس / هـ']
+            },
+            {
+                grade: 'الاجتماعات المدرسية',
+                shortGrade: 'الاجتماعات',
+                badgeColor: 'bg-purple-100 text-purple-900 border-purple-200',
+                rowTint: 'bg-purple-50/35',
+                isMeetingGroup: true,
+                classes: ['اجتماع بالإدارة', 'اجتماع بالمعلمين']
             }
         ];
 
@@ -1548,7 +1559,7 @@
 
             if (existing) {
                 const statusLabel = existing.status === 'approved' ? 'محجوز ومعتمد (أحمر)' : 'بانتظار الاعتماد (برتقالي)';
-                warningText.textContent = `تنبيه تعارض تلقائي: هذه الحصة ${statusLabel} لصالح (${existing.teacherName} - فصل ${existing.className}).`;
+                warningText.textContent = `تنبيه تعارض تلقائي: هذه الحصة ${statusLabel} لصالح (${existing.teacherName} - ${existing.className}).`;
 
                 const freePeriods = PERIODS.filter(p => !getBookingByDateAndPeriod(selectedDate, p, editId));
                 if (freePeriods.length > 0) {
@@ -1647,11 +1658,11 @@
 
                 <div class="space-y-2.5 text-xs sm:text-sm">
                     <div class="flex justify-between py-1.5 border-b border-slate-100">
-                        <span class="text-slate-500 font-bold">اسم المعلم:</span>
+                        <span class="text-slate-500 font-bold">اسم المعلم / المسؤول:</span>
                         <span class="font-black text-slate-900">${b.teacherName}</span>
                     </div>
                     <div class="flex justify-between py-1.5 border-b border-slate-100">
-                        <span class="text-slate-500 font-bold">الصف والفصل:</span>
+                        <span class="text-slate-500 font-bold">الصف / الاجتماع:</span>
                         <span class="font-black text-moe-800">${b.className}</span>
                     </div>
                     <div class="flex justify-between py-1.5 border-b border-slate-100">
@@ -1850,10 +1861,12 @@
                 if (groupClasses.length === 0) return;
 
                 const groupHeaderTr = document.createElement('tr');
+                const headerIcon = group.isMeetingGroup ? 'fa-handshake' : 'fa-graduation-cap';
+                const headerSubtitle = group.isMeetingGroup ? 'خيارات الاجتماعات' : '5 فصول: أ - ب - ج - د - هـ';
                 groupHeaderTr.innerHTML = `
                     <td colspan="8" class="px-4 py-2 font-black text-xs border-y border-slate-200 ${group.badgeColor}">
-                        <i class="fa-solid fa-graduation-cap ml-1.5"></i>
-                        ${group.grade} (5 فصول: أ - ب - ج - د - هـ)
+                        <i class="fa-solid ${headerIcon} ml-1.5"></i>
+                        ${group.grade} (${headerSubtitle})
                     </td>
                 `;
                 tbody.appendChild(groupHeaderTr);
@@ -1891,7 +1904,7 @@
                             td.innerHTML = `
                                 <button onclick="openDetailsModal('${booking.id}')"
                                     class="w-full py-2 px-1 rounded-lg ${isPending ? 'bg-amber-500' : 'bg-rose-600'} text-white font-extrabold text-xs cursor-pointer">
-                                    ${isPending ? 'بانتظار الاعتماد' : 'محجوز للفصل'}
+                                    ${isPending ? 'بانتظار الاعتماد' : 'محجوز'}
                                 </button>
                             `;
                         } else {
@@ -2108,7 +2121,8 @@
                 const gradeCounts = [
                     records.filter(b => b.className.startsWith('رابع')).length,
                     records.filter(b => b.className.startsWith('خامس')).length,
-                    records.filter(b => b.className.startsWith('سادس')).length
+                    records.filter(b => b.className.startsWith('سادس')).length,
+                    records.filter(b => b.className.startsWith('اجتماع')).length
                 ];
                 const ctxGrades = document.getElementById('chart-grades');
                 if (ctxGrades) {
@@ -2116,10 +2130,10 @@
                     gradesChartInstance = new Chart(ctxGrades, {
                         type: 'doughnut',
                         data: {
-                            labels: ['الصف الرابع (أ-هـ)', 'الصف الخامس (أ-هـ)', 'الصف السادس (أ-هـ)'],
+                            labels: ['الصف الرابع', 'الصف الخامس', 'الصف السادس', 'الاجتماعات'],
                             datasets: [{
                                 data: gradeCounts,
-                                backgroundColor: ['#0284c7', '#10b981', '#f59e0b']
+                                backgroundColor: ['#0284c7', '#10b981', '#f59e0b', '#9333ea']
                             }]
                         },
                         options: {
@@ -2137,7 +2151,7 @@
                 showToast('لا توجد بيانات لتصديرها حالياً.', 'info');
                 return;
             }
-            const headers = ['م', 'اليوم', 'التاريخ', 'الحصة', 'اسم المعلم', 'الصف والفصل', 'سبب الحجز', 'الحالة'];
+            const headers = ['م', 'اليوم', 'التاريخ', 'الحصة', 'اسم المعلم / المسؤول', 'الصف / الاجتماع', 'سبب الحجز', 'الحالة'];
             const rows = records.map((b, i) => [
                 i + 1,
                 b.dayName,
@@ -2178,7 +2192,11 @@
                         counter++;
                         const opt = document.createElement('option');
                         opt.value = cls;
-                        opt.textContent = id === 'class-select' ? `فصل (${cls})` : `${counter}. فصل (${cls})`;
+                        if (group.isMeetingGroup) {
+                            opt.textContent = id === 'class-select' ? cls : `${counter}. ${cls}`;
+                        } else {
+                            opt.textContent = id === 'class-select' ? `فصل (${cls})` : `${counter}. فصل (${cls})`;
+                        }
                         optGroup.appendChild(opt);
                     });
 
